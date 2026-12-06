@@ -16,7 +16,7 @@ management, share capital and capital changes, notices in Statstidende, properti
 pip install delemin
 ```
 
-Python 3.9 or later.
+Python 3.10 or later.
 
 ## Use
 
