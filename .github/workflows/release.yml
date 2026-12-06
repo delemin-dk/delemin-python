@@ -1,0 +1,57 @@
+# Publishes delemin to PyPI with trusted publishing (OIDC, no token) and attestations when main gets a version that is not on
+# PyPI yet, or by hand. Does nothing until the repository variable PYPI_PUBLISH is "true" – set it once PyPI has a trusted
+# publisher for this repository: pypi.org → Account → Publishing → Add a pending publisher (GitHub): project »delemin«,
+# owner »delemin-dk«, repository »delemin-python«, workflow »release.yml«, environment »pypi«.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: vars.PYPI_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" build
+      - run: ruff check . && pytest -q
+      - id: check
+        run: |
+          v=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "$v" = "$(python -c 'import delemin;print(delemin.__version__)')" || { echo "::error::pyproject.toml and _version.py differ"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if curl -sf "https://pypi.org/pypi/delemin/$v/json" > /dev/null; then echo "publish=false" >> "$GITHUB_OUTPUT"; else echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ needs.build.outputs.version }}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v${{ needs.build.outputs.version }}" --generate-notes
