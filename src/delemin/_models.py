@@ -85,6 +85,46 @@ AskResponse = TypedDict(
     total=False,
 )
 
+CvrapiCompatResponseOwnersItem = TypedDict(
+    "CvrapiCompatResponseOwnersItem",
+    {
+        "name": str,
+    },
+    total=False,
+)
+
+CvrapiCompatResponse = TypedDict(
+    "CvrapiCompatResponse",
+    {
+        "vat": int,
+        "name": Optional[str],
+        "address": Optional[str],
+        "zipcode": Optional[str],
+        "city": Optional[str],
+        "cityname": Any,
+        "protected": Optional[bool],
+        "phone": Optional[str],
+        "email": Optional[str],
+        "fax": Any,
+        "startdate": Optional[str],  # dd/mm - yyyy
+        "enddate": Optional[str],
+        "employees": Optional[str],
+        "addressco": Any,
+        "industrycode": Optional[int],
+        "industrydesc": Optional[str],
+        "companycode": Optional[int],
+        "companydesc": Optional[str],
+        "creditstartdate": Optional[str],
+        "creditbankrupt": bool,
+        "creditstatus": Optional[int],
+        "owners": Optional[List[CvrapiCompatResponseOwnersItem]],
+        "productionunits": Optional[List[Dict[str, Any]]],
+        "t": Any,
+        "version": int,
+    },
+    total=False,
+)
+
 SearchCompaniesResponseDataResultsItem = TypedDict(
     "SearchCompaniesResponseDataResultsItem",
     {
@@ -128,18 +168,55 @@ GetCompanyResponseDataLinksItem = TypedDict(
 GetCompanyResponseDataStatementsItemItems = TypedDict(
     "GetCompanyResponseDataStatementsItemItems",
     {
+        "revenue": float,
         "gross_profit": int,
         "employee_expenses": int,
+        "depreciation": float,
         "ebit": int,
+        "profit_before_tax": float,
+        "tax": float,
         "net_profit": int,
+        "noncurrent_assets": float,
+        "current_assets": float,
+        "cash": int,
         "total_assets": int,
         "equity": int,
-        "cash": int,
+        "share_capital": float,
+        "provisions": float,
+        "longterm_liabilities": float,
+        "shortterm_liabilities": float,
         "employees": int,
+        "intangible_assets": float,
         "property_plant_equipment": int,
+        "financial_noncurrent_assets": float,
+        "inventories": float,
         "receivables": int,
         "trade_receivables": int,
+        "securities": float,
+        "prepayments": float,
         "trade_payables": int,
+        "payables_group": float,
+        "dividend_proposed": float,
+        "dividend_paid": float,
+        "cf_operating": float,
+        "cf_investing": float,
+        "cf_financing": float,
+        "investments_group": float,
+        "investments_associates": float,
+        "goodwill": float,
+        "income_group": float,
+        "income_associates": float,
+        "income_group_associates": float,
+        "gain_disposal_investments": float,
+        "acquisitions_paid": float,
+        "disposals_received": float,
+        "acquisition_cost": float,
+        "acquisition_goodwill": float,
+        "acquisition_net_assets": float,
+        "additions_investments_group": float,
+        "additions_investments_associates": float,
+        "disposals_investments_group": float,
+        "disposals_investments_associates": float,
     },
     total=False,
 )
@@ -193,21 +270,203 @@ GetCompanyResponse = TypedDict(
     total=False,
 )
 
+GetCompaniesResponseDataCompaniesItemSecondaryIndustriesItem = TypedDict(
+    "GetCompaniesResponseDataCompaniesItemSecondaryIndustriesItem",
+    {
+        "code": str,
+        "text": str,
+        "rank": int,
+    },
+    total=False,
+)
+
+GetCompaniesResponseDataCompaniesItemFormerNamesItem = TypedDict(
+    "GetCompaniesResponseDataCompaniesItemFormerNamesItem",
+    {
+        "name": str,
+        "from": str,
+        "to": str,
+    },
+    total=False,
+)
+
+GetCompaniesResponseDataCompaniesItem = TypedDict(
+    "GetCompaniesResponseDataCompaniesItem",
+    {
+        "cvr": str,
+        "name": str,
+        "company_form": str,
+        "status": str,
+        "status_group": str,
+        "active": bool,
+        "industry_code": str,
+        "secondary_industries": List[GetCompaniesResponseDataCompaniesItemSecondaryIndustriesItem],
+        "former_names": List[GetCompaniesResponseDataCompaniesItemFormerNamesItem],
+        "sections": List[Any],
+    },
+    total=False,
+)
+
+GetCompaniesResponseData = TypedDict(
+    "GetCompaniesResponseData",
+    {
+        "companies": List[GetCompaniesResponseDataCompaniesItem],
+        "not_found": List[str],
+        "count": int,
+    },
+    total=False,
+)
+
+GetCompaniesResponse = TypedDict(
+    "GetCompaniesResponse",
+    {
+        "data": GetCompaniesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetProductionUnitResponseDataAddress = TypedDict(
+    "GetProductionUnitResponseDataAddress",
+    {
+        "street": str,
+        "postcode": str,
+        "city": str,
+        "municipality": str,
+    },
+    total=False,
+)
+
+GetProductionUnitResponseDataCompany = TypedDict(
+    "GetProductionUnitResponseDataCompany",
+    {
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "active": bool,
+        "company_form": str,
+        "personal": bool,
+        "p_unit_count": int,
+        "url": str,
+    },
+    total=False,
+)
+
+GetProductionUnitResponseData = TypedDict(
+    "GetProductionUnitResponseData",
+    {
+        "p_number": str,
+        "name": str,
+        "status": str,
+        "address": GetProductionUnitResponseDataAddress,
+        "industry_code": str,
+        "industry_text": str,
+        "employees": int,
+        "employees_band": str,
+        "company": GetProductionUnitResponseDataCompany,
+        "source": str,
+    },
+    total=False,
+)
+
+GetProductionUnitResponse = TypedDict(
+    "GetProductionUnitResponse",
+    {
+        "data": GetProductionUnitResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyByLeiResponseDataMatchedLei = TypedDict(
+    "GetCompanyByLeiResponseDataMatchedLei",
+    {
+        "lei": str,
+        "legal_name": str,
+        "registration_status": str,
+        "entity_status": str,
+        "primary": bool,
+    },
+    total=False,
+)
+
+GetCompanyByLeiResponseData = TypedDict(
+    "GetCompanyByLeiResponseData",
+    {
+        "matched_lei": GetCompanyByLeiResponseDataMatchedLei,
+        "cvr": str,
+        "name": str,
+        "company_form": str,
+        "status": str,
+        "status_group": str,
+        "active": bool,
+        "industry_code": str,
+        "sections": List[Any],
+    },
+    total=False,
+)
+
+GetCompanyByLeiResponse = TypedDict(
+    "GetCompanyByLeiResponse",
+    {
+        "data": GetCompanyByLeiResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
 GetFinancialsResponseDataStatementsItemItems = TypedDict(
     "GetFinancialsResponseDataStatementsItemItems",
     {
+        "revenue": int,
         "gross_profit": int,
         "employee_expenses": int,
+        "depreciation": float,
         "ebit": int,
+        "profit_before_tax": float,
+        "tax": float,
         "net_profit": int,
+        "noncurrent_assets": float,
+        "current_assets": float,
+        "cash": int,
         "total_assets": int,
         "equity": int,
-        "cash": int,
+        "share_capital": float,
+        "provisions": float,
+        "longterm_liabilities": float,
+        "shortterm_liabilities": float,
         "employees": int,
+        "intangible_assets": float,
         "property_plant_equipment": int,
+        "financial_noncurrent_assets": float,
+        "inventories": float,
         "receivables": int,
         "trade_receivables": int,
+        "securities": float,
+        "prepayments": float,
         "trade_payables": int,
+        "payables_group": float,
+        "dividend_proposed": float,
+        "dividend_paid": float,
+        "cf_operating": float,
+        "cf_investing": float,
+        "cf_financing": float,
+        "investments_group": float,
+        "investments_associates": float,
+        "goodwill": float,
+        "income_group": float,
+        "income_associates": float,
+        "income_group_associates": float,
+        "gain_disposal_investments": float,
+        "acquisitions_paid": float,
+        "disposals_received": float,
+        "acquisition_cost": float,
+        "acquisition_goodwill": float,
+        "acquisition_net_assets": float,
+        "additions_investments_group": float,
+        "additions_investments_associates": float,
+        "disposals_investments_group": float,
+        "disposals_investments_associates": float,
     },
     total=False,
 )
@@ -236,8 +495,13 @@ GetFinancialsResponseDataDerivedGrowthPct = TypedDict(
     "GetFinancialsResponseDataDerivedGrowthPct",
     {
         "gross_profit": int,
+        "revenue": int,
+        "top_line": int,
+        "ebit": float,
+        "equity": float,
+        "employees": float,
         "total_assets": float,
-        "cash": float,
+        "cash": int,
     },
     total=False,
 )
@@ -260,6 +524,17 @@ GetFinancialsResponseDataDerivedCagrPctTopLine = TypedDict(
         "to_year": str,
         "statements": int,
         "years_of_growth": int,
+        "top_line_kind": str,
+    },
+    total=False,
+)
+
+GetFinancialsResponseDataDerivedCagrPctGrossProfit3y = TypedDict(
+    "GetFinancialsResponseDataDerivedCagrPctGrossProfit3y",
+    {
+        "pct": float,
+        "from_year": str,
+        "to_year": str,
     },
     total=False,
 )
@@ -268,6 +543,7 @@ GetFinancialsResponseDataDerivedCagrPct = TypedDict(
     "GetFinancialsResponseDataDerivedCagrPct",
     {
         "top_line": GetFinancialsResponseDataDerivedCagrPctTopLine,
+        "gross_profit_3y": GetFinancialsResponseDataDerivedCagrPctGrossProfit3y,
     },
     total=False,
 )
@@ -308,6 +584,7 @@ GetFinancialsResponseDataDerivedByYearItem = TypedDict(
         "year": str,
         "vs": str,
         "gross_profit_growth_pct": int,
+        "top_line_growth_pct": int,
         "equity_change": int,
     },
     total=False,
@@ -577,7 +854,7 @@ GetCompanyPublicCustomersResponseDataPublicCustomersTotals = TypedDict(
     {
         "awards": int,
         "buyers": int,
-        "buyers_cvr": str,
+        "buyers_cvr": int,
         "own_awards": int,
         "shared_awards": int,
         "own_dkk": int,
@@ -1618,6 +1895,33 @@ GetCompanyKycResponseDataChurnAuditor = TypedDict(
     total=False,
 )
 
+GetCompanyKycResponseDataChurnPeopleBoard = TypedDict(
+    "GetCompanyKycResponseDataChurnPeopleBoard",
+    {
+        "joined": int,
+        "left": int,
+    },
+    total=False,
+)
+
+GetCompanyKycResponseDataChurnPeopleExecutives = TypedDict(
+    "GetCompanyKycResponseDataChurnPeopleExecutives",
+    {
+        "joined": int,
+        "left": int,
+    },
+    total=False,
+)
+
+GetCompanyKycResponseDataChurnPeople = TypedDict(
+    "GetCompanyKycResponseDataChurnPeople",
+    {
+        "board": GetCompanyKycResponseDataChurnPeopleBoard,
+        "executives": GetCompanyKycResponseDataChurnPeopleExecutives,
+    },
+    total=False,
+)
+
 GetCompanyKycResponseDataChurn = TypedDict(
     "GetCompanyKycResponseDataChurn",
     {
@@ -1629,6 +1933,7 @@ GetCompanyKycResponseDataChurn = TypedDict(
         "auditor": GetCompanyKycResponseDataChurnAuditor,
         "address_changes": int,
         "address_history_held": bool,
+        "people": GetCompanyKycResponseDataChurnPeople,
     },
     total=False,
 )
@@ -2026,6 +2331,81 @@ GetCompanySoilContaminationResponse = TypedDict(
     total=False,
 )
 
+GetCompanyFloodRiskResponseDataFloodRiskByCause = TypedDict(
+    "GetCompanyFloodRiskResponseDataFloodRiskByCause",
+    {
+        "rain": int,
+    },
+    total=False,
+)
+
+GetCompanyFloodRiskResponseDataFloodRiskItemsItemAreasItem = TypedDict(
+    "GetCompanyFloodRiskResponseDataFloodRiskItemsItemAreasItem",
+    {
+        "kind": str,
+        "causes": List[str],
+        "remark": str,
+        "municipality_code": str,
+        "plan_nr": str,
+        "adopted_on": str,
+        "in_force_on": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyFloodRiskResponseDataFloodRiskItemsItem = TypedDict(
+    "GetCompanyFloodRiskResponseDataFloodRiskItemsItem",
+    {
+        "bfe": str,
+        "address": str,
+        "municipality_code": str,
+        "causes": List[str],
+        "areas": List[GetCompanyFloodRiskResponseDataFloodRiskItemsItemAreasItem],
+    },
+    total=False,
+)
+
+GetCompanyFloodRiskResponseDataFloodRisk = TypedDict(
+    "GetCompanyFloodRiskResponseDataFloodRisk",
+    {
+        "count": int,
+        "flood": int,
+        "erosion": int,
+        "by_cause": GetCompanyFloodRiskResponseDataFloodRiskByCause,
+        "owned": int,
+        "matched_by": str,
+        "checked_at": str,
+        "source": str,
+        "licence": str,
+        "licence_url": str,
+        "items": List[GetCompanyFloodRiskResponseDataFloodRiskItemsItem],
+    },
+    total=False,
+)
+
+GetCompanyFloodRiskResponseData = TypedDict(
+    "GetCompanyFloodRiskResponseData",
+    {
+        "cvr": str,
+        "source": str,
+        "licence": str,
+        "licence_url": str,
+        "changes": str,
+        "flood_risk": GetCompanyFloodRiskResponseDataFloodRisk,
+    },
+    total=False,
+)
+
+GetCompanyFloodRiskResponse = TypedDict(
+    "GetCompanyFloodRiskResponse",
+    {
+        "data": GetCompanyFloodRiskResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
 GetPropertyPlanResponseDataPlanPlansItem = TypedDict(
     "GetPropertyPlanResponseDataPlanPlansItem",
     {
@@ -2081,6 +2461,495 @@ GetPropertyPlanResponse = TypedDict(
     total=False,
 )
 
+GetCompanyPatentsResponseDataAttribution = TypedDict(
+    "GetCompanyPatentsResponseDataAttribution",
+    {
+        "text": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsCpcTopItem = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsCpcTopItem",
+    {
+        "subclass": str,
+        "families": int,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsItemsItemPublicationsItem = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsItemsItemPublicationsItem",
+    {
+        "pub_id": str,
+        "country": str,
+        "kind": str,
+        "published": str,
+        "filed": str,
+        "granted": bool,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsItemsItem = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsItemsItem",
+    {
+        "family_id": str,
+        "title": str,
+        "title_lang": str,
+        "priority_date": str,
+        "first_published": str,
+        "last_published": str,
+        "granted": bool,
+        "cpc": List[str],
+        "publications": List[GetCompanyPatentsResponseDataPatentsItemsItemPublicationsItem],
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsAttribution = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsAttribution",
+    {
+        "text": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsMatchingByYearItem = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsMatchingByYearItem",
+    {
+        "year": int,
+        "families": int,
+        "granted": int,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatentsStatusCounts = TypedDict(
+    "GetCompanyPatentsResponseDataPatentsStatusCounts",
+    {
+        "all": int,
+        "granted": int,
+        "applied": int,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPatents = TypedDict(
+    "GetCompanyPatentsResponseDataPatents",
+    {
+        "families": int,
+        "publications": int,
+        "granted_families": int,
+        "last_published": str,
+        "cpc_top": List[GetCompanyPatentsResponseDataPatentsCpcTopItem],
+        "items": List[GetCompanyPatentsResponseDataPatentsItemsItem],
+        "note": str,
+        "source": str,
+        "attribution": GetCompanyPatentsResponseDataPatentsAttribution,
+        "matching": int,
+        "matching_by_year": List[GetCompanyPatentsResponseDataPatentsMatchingByYearItem],
+        "status_counts": GetCompanyPatentsResponseDataPatentsStatusCounts,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPagingPatentsItems = TypedDict(
+    "GetCompanyPatentsResponseDataPagingPatentsItems",
+    {
+        "total": int,
+        "offset": int,
+        "returned": int,
+        "next_offset": Any,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseDataPaging = TypedDict(
+    "GetCompanyPatentsResponseDataPaging",
+    {
+        "patents.items": GetCompanyPatentsResponseDataPagingPatentsItems,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponseData = TypedDict(
+    "GetCompanyPatentsResponseData",
+    {
+        "cvr": str,
+        "source": str,
+        "attribution": GetCompanyPatentsResponseDataAttribution,
+        "patents": GetCompanyPatentsResponseDataPatents,
+        "paging": GetCompanyPatentsResponseDataPaging,
+    },
+    total=False,
+)
+
+GetCompanyPatentsResponse = TypedDict(
+    "GetCompanyPatentsResponse",
+    {
+        "data": GetCompanyPatentsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponseDataEuLobbyItemsItemFinancialYear = TypedDict(
+    "GetCompanyEuLobbyResponseDataEuLobbyItemsItemFinancialYear",
+    {
+        "start": str,
+        "end": str,
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponseDataEuLobbyItemsItemLobbyingCostsEur = TypedDict(
+    "GetCompanyEuLobbyResponseDataEuLobbyItemsItemLobbyingCostsEur",
+    {
+        "min": int,
+        "max": int,
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponseDataEuLobbyItemsItem = TypedDict(
+    "GetCompanyEuLobbyResponseDataEuLobbyItemsItem",
+    {
+        "id": str,
+        "name": str,
+        "category": str,
+        "entity_form": str,
+        "interest_represented": str,
+        "website": str,
+        "head_country": str,
+        "eu_office_country": str,
+        "city": str,
+        "registered_on": str,
+        "updated_on": str,
+        "goals": str,
+        "proposals": str,
+        "interests": List[str],
+        "levels": List[str],
+        "persons": int,
+        "fte": float,
+        "ep_accredited": int,
+        "financial_year": GetCompanyEuLobbyResponseDataEuLobbyItemsItemFinancialYear,
+        "lobbying_costs_eur": GetCompanyEuLobbyResponseDataEuLobbyItemsItemLobbyingCostsEur,
+        "matched_by": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponseDataEuLobby = TypedDict(
+    "GetCompanyEuLobbyResponseDataEuLobby",
+    {
+        "count": int,
+        "checked_at": str,
+        "export_date": str,
+        "items": List[GetCompanyEuLobbyResponseDataEuLobbyItemsItem],
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponseData = TypedDict(
+    "GetCompanyEuLobbyResponseData",
+    {
+        "cvr": str,
+        "eu_lobby": GetCompanyEuLobbyResponseDataEuLobby,
+        "source": str,
+        "source_url": str,
+        "licence": str,
+        "licence_url": str,
+        "credit": str,
+        "changes": str,
+        "method": str,
+    },
+    total=False,
+)
+
+GetCompanyEuLobbyResponse = TypedDict(
+    "GetCompanyEuLobbyResponse",
+    {
+        "data": GetCompanyEuLobbyResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponseDataInsiderTradesLast12m = TypedDict(
+    "GetCompanyInsiderTradesResponseDataInsiderTradesLast12m",
+    {
+        "buys": int,
+        "sells": int,
+        "buy_amount_dkk": int,
+        "persons": int,
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponseDataInsiderTradesItemsItemHolder = TypedDict(
+    "GetCompanyInsiderTradesResponseDataInsiderTradesItemsItemHolder",
+    {
+        "name": str,
+        "kind": str,
+        "cvr": str,
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponseDataInsiderTradesItemsItem = TypedDict(
+    "GetCompanyInsiderTradesResponseDataInsiderTradesItemsItem",
+    {
+        "submission_id": str,
+        "published_at": str,
+        "holder": GetCompanyInsiderTradesResponseDataInsiderTradesItemsItemHolder,
+        "position": str,
+        "instrument": str,
+        "isin": str,
+        "nature": str,
+        "kind": str,
+        "date": str,
+        "volume": int,
+        "price": float,
+        "currency": str,
+        "amount": float,
+        "place": str,
+        "url": str,
+        "source_url": str,
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponseDataInsiderTrades = TypedDict(
+    "GetCompanyInsiderTradesResponseDataInsiderTrades",
+    {
+        "count": int,
+        "filings": int,
+        "unparsed_filings": int,
+        "latest": str,
+        "last_12m": GetCompanyInsiderTradesResponseDataInsiderTradesLast12m,
+        "items": List[GetCompanyInsiderTradesResponseDataInsiderTradesItemsItem],
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponseData = TypedDict(
+    "GetCompanyInsiderTradesResponseData",
+    {
+        "cvr": str,
+        "insider_trades": GetCompanyInsiderTradesResponseDataInsiderTrades,
+        "source": str,
+        "note": str,
+        "method": str,
+    },
+    total=False,
+)
+
+GetCompanyInsiderTradesResponse = TypedDict(
+    "GetCompanyInsiderTradesResponse",
+    {
+        "data": GetCompanyInsiderTradesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItemHolder = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItemHolder",
+    {
+        "name": str,
+        "kind": str,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItem = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItem",
+    {
+        "holder": GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItemHolder,
+        "voting_pct": float,
+        "capital_pct": float,
+        "direction": str,
+        "threshold": int,
+        "published_at": str,
+        "submission_id": str,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItemHolder = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItemHolder",
+    {
+        "name": str,
+        "kind": str,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItem = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItem",
+    {
+        "holder": GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItemHolder,
+        "voting_pct": float,
+        "capital_pct": float,
+        "direction": str,
+        "threshold": int,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItem = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItem",
+    {
+        "submission_id": str,
+        "published_at": str,
+        "headline": str,
+        "url": str,
+        "source_url": str,
+        "holdings": List[GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItemHoldingsItem],
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseDataMajorHoldings = TypedDict(
+    "GetCompanyMajorHoldingsResponseDataMajorHoldings",
+    {
+        "count": int,
+        "parsed": int,
+        "latest": str,
+        "holders": List[GetCompanyMajorHoldingsResponseDataMajorHoldingsHoldersItem],
+        "items": List[GetCompanyMajorHoldingsResponseDataMajorHoldingsItemsItem],
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponseData = TypedDict(
+    "GetCompanyMajorHoldingsResponseData",
+    {
+        "cvr": str,
+        "major_holdings": GetCompanyMajorHoldingsResponseDataMajorHoldings,
+        "source": str,
+        "note": str,
+        "method": str,
+    },
+    total=False,
+)
+
+GetCompanyMajorHoldingsResponse = TypedDict(
+    "GetCompanyMajorHoldingsResponse",
+    {
+        "data": GetCompanyMajorHoldingsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulationItemsItem = TypedDict(
+    "GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulationItemsItem",
+    {
+        "p_unit": str,
+        "unit_name": str,
+        "address": str,
+        "group": str,
+        "ie": bool,
+        "category": str,
+        "risk": bool,
+        "risk_class": str,
+        "risk_tier": str,
+        "activity": str,
+        "activity_code": str,
+        "authority": str,
+    },
+    total=False,
+)
+
+GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulation = TypedDict(
+    "GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulation",
+    {
+        "count": int,
+        "ie": int,
+        "risk": int,
+        "risk_upper": int,
+        "authorities": List[str],
+        "checked_at": str,
+        "items": List[GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulationItemsItem],
+    },
+    total=False,
+)
+
+GetCompanyEnvironmentalRegulationResponseData = TypedDict(
+    "GetCompanyEnvironmentalRegulationResponseData",
+    {
+        "cvr": str,
+        "environmental_regulation": GetCompanyEnvironmentalRegulationResponseDataEnvironmentalRegulation,
+        "source": str,
+        "source_url": str,
+        "method": str,
+    },
+    total=False,
+)
+
+GetCompanyEnvironmentalRegulationResponse = TypedDict(
+    "GetCompanyEnvironmentalRegulationResponse",
+    {
+        "data": GetCompanyEnvironmentalRegulationResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyFoodInspectionsResponseDataTotalsByResult = TypedDict(
+    "GetCompanyFoodInspectionsResponseDataTotalsByResult",
+    {
+        "1": int,
+        "2": int,
+        "3": int,
+        "4": int,
+    },
+    total=False,
+)
+
+GetCompanyFoodInspectionsResponseDataTotalsLatest = TypedDict(
+    "GetCompanyFoodInspectionsResponseDataTotalsLatest",
+    {
+        "result": int,
+        "date": str,
+        "name": str,
+        "city": str,
+        "same_day": int,
+    },
+    total=False,
+)
+
+GetCompanyFoodInspectionsResponseDataTotalsLatestByResult = TypedDict(
+    "GetCompanyFoodInspectionsResponseDataTotalsLatestByResult",
+    {
+        "1": int,
+        "2": int,
+        "3": int,
+        "4": int,
+    },
+    total=False,
+)
+
+GetCompanyFoodInspectionsResponseDataTotals = TypedDict(
+    "GetCompanyFoodInspectionsResponseDataTotals",
+    {
+        "establishments": int,
+        "results": int,
+        "by_result": GetCompanyFoodInspectionsResponseDataTotalsByResult,
+        "result_1_pct": int,
+        "latest": GetCompanyFoodInspectionsResponseDataTotalsLatest,
+        "latest_by_result": GetCompanyFoodInspectionsResponseDataTotalsLatestByResult,
+        "note": str,
+    },
+    total=False,
+)
+
 GetCompanyFoodInspectionsResponseDataEstablishmentsItemResultsItem = TypedDict(
     "GetCompanyFoodInspectionsResponseDataEstablishmentsItemResultsItem",
     {
@@ -2116,12 +2985,26 @@ GetCompanyFoodInspectionsResponseDataResults = TypedDict(
     total=False,
 )
 
+GetCompanyFoodInspectionsResponseDataResultsDa = TypedDict(
+    "GetCompanyFoodInspectionsResponseDataResultsDa",
+    {
+        "1": str,
+        "2": str,
+        "3": str,
+        "4": str,
+    },
+    total=False,
+)
+
 GetCompanyFoodInspectionsResponseData = TypedDict(
     "GetCompanyFoodInspectionsResponseData",
     {
         "cvr": str,
+        "applies": bool,
+        "totals": GetCompanyFoodInspectionsResponseDataTotals,
         "establishments": List[GetCompanyFoodInspectionsResponseDataEstablishmentsItem],
         "results": GetCompanyFoodInspectionsResponseDataResults,
+        "results_da": GetCompanyFoodInspectionsResponseDataResultsDa,
         "source": str,
     },
     total=False,
@@ -2244,6 +3127,21 @@ GetCompanyOwnershipChangesResponseDataBoughtItem = TypedDict(
     total=False,
 )
 
+GetCompanyOwnershipChangesResponseDataBoughtCompanies = TypedDict(
+    "GetCompanyOwnershipChangesResponseDataBoughtCompanies",
+    {
+        "companies": int,
+        "still_owned": int,
+        "still_owned_directly": int,
+        "still_owned_through_subsidiaries": int,
+        "ceased": int,
+        "sold_on": int,
+        "no_longer_in_owner_register": int,
+        "since": str,
+    },
+    total=False,
+)
+
 GetCompanyOwnershipChangesResponseData = TypedDict(
     "GetCompanyOwnershipChangesResponseData",
     {
@@ -2252,6 +3150,7 @@ GetCompanyOwnershipChangesResponseData = TypedDict(
         "bought": List[GetCompanyOwnershipChangesResponseDataBoughtItem],
         "sold": List[Any],
         "owners": List[Any],
+        "bought_companies": GetCompanyOwnershipChangesResponseDataBoughtCompanies,
         "method": str,
     },
     total=False,
@@ -2710,6 +3609,382 @@ GetCompanyAuthorisationsResponse = TypedDict(
     total=False,
 )
 
+GetCompanyContactsResponseDataContactsGenericItem = TypedDict(
+    "GetCompanyContactsResponseDataContactsGenericItem",
+    {
+        "channel": str,
+        "value": str,
+        "label": Any,
+        "url": str,
+        "first_seen": str,
+        "seen": str,
+    },
+    total=False,
+)
+
+GetCompanyContactsResponseDataContactsNamedItem = TypedDict(
+    "GetCompanyContactsResponseDataContactsNamedItem",
+    {
+        "unit_number": str,
+        "name": str,
+        "roles": List[str],
+        "email": str,
+        "phone": str,
+        "url": str,
+        "seen": str,
+    },
+    total=False,
+)
+
+GetCompanyContactsResponseDataContacts = TypedDict(
+    "GetCompanyContactsResponseDataContacts",
+    {
+        "cvr": str,
+        "generic": List[GetCompanyContactsResponseDataContactsGenericItem],
+        "named": List[GetCompanyContactsResponseDataContactsNamedItem],
+        "named_count": int,
+        "locked": bool,
+        "domain": str,
+        "checked_at": str,
+    },
+    total=False,
+)
+
+GetCompanyContactsResponseData = TypedDict(
+    "GetCompanyContactsResponseData",
+    {
+        "cvr": str,
+        "contacts": GetCompanyContactsResponseDataContacts,
+        "method": str,
+        "source": str,
+    },
+    total=False,
+)
+
+GetCompanyContactsResponse = TypedDict(
+    "GetCompanyContactsResponse",
+    {
+        "data": GetCompanyContactsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataCounts = TypedDict(
+    "GetPossibleBuyersResponseDataCounts",
+    {
+        "buyers": int,
+        "bought_before": int,
+        "same_industry": int,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataKindsTooSmall = TypedDict(
+    "GetPossibleBuyersResponseDataKindsTooSmall",
+    {
+        "strategic": int,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataKinds = TypedDict(
+    "GetPossibleBuyersResponseDataKinds",
+    {
+        "strategic": int,
+        "financial": int,
+        "peer": int,
+        "too_small": GetPossibleBuyersResponseDataKindsTooSmall,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataImplied = TypedDict(
+    "GetPossibleBuyersResponseDataImplied",
+    {
+        "value": int,
+        "source": str,
+        "equity": int,
+        "period_end": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItemReasonsIndustry = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItemReasonsIndustry",
+    {
+        "code": str,
+        "match": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItemReasonsTrack = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItemReasonsTrack",
+    {
+        "control": int,
+        "control_latest": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItemReasonsCapacity = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItemReasonsCapacity",
+    {
+        "equity": int,
+        "period_end": str,
+        "ratio": float,
+        "need": int,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItemReasons = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItemReasons",
+    {
+        "kind": str,
+        "industry": GetPossibleBuyersResponseDataBuyersItemReasonsIndustry,
+        "track": GetPossibleBuyersResponseDataBuyersItemReasonsTrack,
+        "capacity": GetPossibleBuyersResponseDataBuyersItemReasonsCapacity,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItemFigures = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItemFigures",
+    {
+        "period_end": str,
+        "gross_profit": int,
+        "ebit": int,
+        "net_profit": int,
+        "equity": int,
+        "acquisitions": int,
+        "acquisition_latest": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataBuyersItem = TypedDict(
+    "GetPossibleBuyersResponseDataBuyersItem",
+    {
+        "cvr": str,
+        "name": str,
+        "kind": str,
+        "rank": int,
+        "score": int,
+        "municipality": str,
+        "employees": int,
+        "reasons": GetPossibleBuyersResponseDataBuyersItemReasons,
+        "figures": GetPossibleBuyersResponseDataBuyersItemFigures,
+        "url": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseDataListedBuyersItem = TypedDict(
+    "GetPossibleBuyersResponseDataListedBuyersItem",
+    {
+        "cvr": str,
+        "name": str,
+        "month": str,
+        "amount_dkk": int,
+        "source": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponseData = TypedDict(
+    "GetPossibleBuyersResponseData",
+    {
+        "cvr": str,
+        "target": str,
+        "built_at": str,
+        "counts": GetPossibleBuyersResponseDataCounts,
+        "kinds": GetPossibleBuyersResponseDataKinds,
+        "implied": GetPossibleBuyersResponseDataImplied,
+        "buyers": List[GetPossibleBuyersResponseDataBuyersItem],
+        "access": str,
+        "listed_buyers": List[GetPossibleBuyersResponseDataListedBuyersItem],
+        "method": str,
+    },
+    total=False,
+)
+
+GetPossibleBuyersResponse = TypedDict(
+    "GetPossibleBuyersResponse",
+    {
+        "data": GetPossibleBuyersResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSummaryTilesItem = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSummaryTilesItem",
+    {
+        "label": str,
+        "value": str,
+        "sub": str,
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSummaryKeyTableRowsItem = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSummaryKeyTableRowsItem",
+    {
+        "cells": List[str],
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSummaryKeyTable = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSummaryKeyTable",
+    {
+        "no": str,
+        "title": str,
+        "head": List[str],
+        "rows": List[GetCreditProfileResponseDataCreditProfileSummaryKeyTableRowsItem],
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSummary = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSummary",
+    {
+        "title": str,
+        "tiles": List[GetCreditProfileResponseDataCreditProfileSummaryTilesItem],
+        "findings": List[str],
+        "keyTable": GetCreditProfileResponseDataCreditProfileSummaryKeyTable,
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSectionsItemBlocksItem = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSectionsItemBlocksItem",
+    {
+        "k": str,
+        "no": str,
+        "text": str,
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfileSectionsItem = TypedDict(
+    "GetCreditProfileResponseDataCreditProfileSectionsItem",
+    {
+        "no": str,
+        "title": str,
+        "lead": str,
+        "blocks": List[GetCreditProfileResponseDataCreditProfileSectionsItemBlocksItem],
+    },
+    total=False,
+)
+
+GetCreditProfileResponseDataCreditProfile = TypedDict(
+    "GetCreditProfileResponseDataCreditProfile",
+    {
+        "title": str,
+        "code": str,
+        "summary": GetCreditProfileResponseDataCreditProfileSummary,
+        "sections": List[GetCreditProfileResponseDataCreditProfileSectionsItem],
+    },
+    total=False,
+)
+
+GetCreditProfileResponseData = TypedDict(
+    "GetCreditProfileResponseData",
+    {
+        "cvr": str,
+        "credit_profile": GetCreditProfileResponseDataCreditProfile,
+        "use_note": str,
+    },
+    total=False,
+)
+
+GetCreditProfileResponse = TypedDict(
+    "GetCreditProfileResponse",
+    {
+        "data": GetCreditProfileResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponseDataItemsItemProperty = TypedDict(
+    "GetCompanyForcedAuctionsResponseDataItemsItemProperty",
+    {
+        "bfe": str,
+        "kind": str,
+        "address": str,
+        "cadastre": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponseDataItemsItemOwner = TypedDict(
+    "GetCompanyForcedAuctionsResponseDataItemsItemOwner",
+    {
+        "cvr": str,
+        "name": str,
+        "link": str,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponseDataItemsItem = TypedDict(
+    "GetCompanyForcedAuctionsResponseDataItemsItem",
+    {
+        "message_number": str,
+        "published_on": str,
+        "auction_date": str,
+        "auction_time": str,
+        "auction_place": str,
+        "status": str,
+        "court": str,
+        "case_number": str,
+        "property": GetCompanyForcedAuctionsResponseDataItemsItemProperty,
+        "owner": GetCompanyForcedAuctionsResponseDataItemsItemOwner,
+        "value_dkk": int,
+        "land_value_dkk": int,
+        "valuation_date": str,
+        "source_url": str,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponseDataSource = TypedDict(
+    "GetCompanyForcedAuctionsResponseDataSource",
+    {
+        "name": str,
+        "url": str,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponseData = TypedDict(
+    "GetCompanyForcedAuctionsResponseData",
+    {
+        "cvr": str,
+        "count": int,
+        "upcoming": int,
+        "items": List[GetCompanyForcedAuctionsResponseDataItemsItem],
+        "source": GetCompanyForcedAuctionsResponseDataSource,
+        "coverage_from": str,
+        "method": str,
+    },
+    total=False,
+)
+
+GetCompanyForcedAuctionsResponse = TypedDict(
+    "GetCompanyForcedAuctionsResponse",
+    {
+        "data": GetCompanyForcedAuctionsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
 GetCompanyMomentumResponseDataRanksItem = TypedDict(
     "GetCompanyMomentumResponseDataRanksItem",
     {
@@ -2869,6 +4144,764 @@ GetMyFollowsResponse = TypedDict(
     total=False,
 )
 
+GetMyListsResponseDataListsItem = TypedDict(
+    "GetMyListsResponseDataListsItem",
+    {
+        "id": str,
+        "name": str,
+        "kind": str,
+        "companies": int,
+        "shared": bool,
+        "created_at": str,
+        "updated_at": str,
+    },
+    total=False,
+)
+
+GetMyListsResponseDataCaps = TypedDict(
+    "GetMyListsResponseDataCaps",
+    {
+        "plan": str,
+        "lists": int,
+    },
+    total=False,
+)
+
+GetMyListsResponseData = TypedDict(
+    "GetMyListsResponseData",
+    {
+        "lists": List[GetMyListsResponseDataListsItem],
+        "team_lists": List[Any],
+        "caps": GetMyListsResponseDataCaps,
+    },
+    total=False,
+)
+
+GetMyListsResponse = TypedDict(
+    "GetMyListsResponse",
+    {
+        "data": GetMyListsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetListMembersResponseDataMembersItem = TypedDict(
+    "GetListMembersResponseDataMembersItem",
+    {
+        "cvr": str,
+        "name": str,
+        "status": str,
+    },
+    total=False,
+)
+
+GetListMembersResponseData = TypedDict(
+    "GetListMembersResponseData",
+    {
+        "id": str,
+        "name": str,
+        "kind": str,
+        "companies": int,
+        "shared": bool,
+        "total": int,
+        "limit": int,
+        "offset": int,
+        "members": List[GetListMembersResponseDataMembersItem],
+    },
+    total=False,
+)
+
+GetListMembersResponse = TypedDict(
+    "GetListMembersResponse",
+    {
+        "data": GetListMembersResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetPortfolioResponseDataGroupsItem = TypedDict(
+    "GetPortfolioResponseDataGroupsItem",
+    {
+        "id": str,
+        "name": str,
+        "cvrs": List[str],
+    },
+    total=False,
+)
+
+GetPortfolioResponseDataCompaniesItem = TypedDict(
+    "GetPortfolioResponseDataCompaniesItem",
+    {
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "stake_pct": float,
+        "invested": int,
+        "note": str,
+        "followed_at": str,
+        "groups": List[str],
+        "notes": int,
+    },
+    total=False,
+)
+
+GetPortfolioResponseData = TypedDict(
+    "GetPortfolioResponseData",
+    {
+        "total": int,
+        "invested_total": int,
+        "groups": List[GetPortfolioResponseDataGroupsItem],
+        "companies": List[GetPortfolioResponseDataCompaniesItem],
+    },
+    total=False,
+)
+
+GetPortfolioResponse = TypedDict(
+    "GetPortfolioResponse",
+    {
+        "data": GetPortfolioResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetMyNotesResponseDataNotesItem = TypedDict(
+    "GetMyNotesResponseDataNotesItem",
+    {
+        "id": str,
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "text": str,
+        "written_at": str,
+    },
+    total=False,
+)
+
+GetMyNotesResponseData = TypedDict(
+    "GetMyNotesResponseData",
+    {
+        "notes": List[GetMyNotesResponseDataNotesItem],
+        "total": int,
+        "companies": int,
+        "limit": int,
+        "offset": int,
+    },
+    total=False,
+)
+
+GetMyNotesResponse = TypedDict(
+    "GetMyNotesResponse",
+    {
+        "data": GetMyNotesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+ListSegmentsResponseDataCaps = TypedDict(
+    "ListSegmentsResponseDataCaps",
+    {
+        "segments": int,
+        "members": int,
+    },
+    total=False,
+)
+
+ListSegmentsResponseDataSegmentsItemFilters = TypedDict(
+    "ListSegmentsResponseDataSegmentsItemFilters",
+    {
+        "sectors": List[str],
+        "gross_profit_min": int,
+        "growth_min": float,
+    },
+    total=False,
+)
+
+ListSegmentsResponseDataSegmentsItemWeek = TypedDict(
+    "ListSegmentsResponseDataSegmentsItemWeek",
+    {
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+ListSegmentsResponseDataSegmentsItemSeriesItem = TypedDict(
+    "ListSegmentsResponseDataSegmentsItemSeriesItem",
+    {
+        "day": str,
+        "members": int,
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+ListSegmentsResponseDataSegmentsItem = TypedDict(
+    "ListSegmentsResponseDataSegmentsItem",
+    {
+        "id": str,
+        "name": str,
+        "filters": ListSegmentsResponseDataSegmentsItemFilters,
+        "shared": bool,
+        "mine": bool,
+        "owner": Any,
+        "from_list": Any,
+        "members": int,
+        "total": int,
+        "capped": bool,
+        "recomputed_at": str,
+        "pending": bool,
+        "created_at": str,
+        "updated_at": str,
+        "followed": bool,
+        "week": ListSegmentsResponseDataSegmentsItemWeek,
+        "series": List[ListSegmentsResponseDataSegmentsItemSeriesItem],
+    },
+    total=False,
+)
+
+ListSegmentsResponseData = TypedDict(
+    "ListSegmentsResponseData",
+    {
+        "locked": bool,
+        "caps": ListSegmentsResponseDataCaps,
+        "segments": List[ListSegmentsResponseDataSegmentsItem],
+    },
+    total=False,
+)
+
+ListSegmentsResponse = TypedDict(
+    "ListSegmentsResponse",
+    {
+        "data": ListSegmentsResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+CreateSegmentResponseDataFilters = TypedDict(
+    "CreateSegmentResponseDataFilters",
+    {
+        "sectors": List[str],
+        "gross_profit_min": int,
+        "growth_min": float,
+    },
+    total=False,
+)
+
+CreateSegmentResponseDataWeek = TypedDict(
+    "CreateSegmentResponseDataWeek",
+    {
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+CreateSegmentResponseDataSeriesItem = TypedDict(
+    "CreateSegmentResponseDataSeriesItem",
+    {
+        "day": str,
+        "members": int,
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+CreateSegmentResponseData = TypedDict(
+    "CreateSegmentResponseData",
+    {
+        "id": str,
+        "name": str,
+        "filters": CreateSegmentResponseDataFilters,
+        "shared": bool,
+        "mine": bool,
+        "owner": Any,
+        "from_list": Any,
+        "members": int,
+        "total": int,
+        "capped": bool,
+        "recomputed_at": str,
+        "pending": bool,
+        "created_at": str,
+        "updated_at": str,
+        "followed": bool,
+        "week": CreateSegmentResponseDataWeek,
+        "series": List[CreateSegmentResponseDataSeriesItem],
+    },
+    total=False,
+)
+
+CreateSegmentResponse = TypedDict(
+    "CreateSegmentResponse",
+    {
+        "data": CreateSegmentResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetSegmentChangesResponseDataChangesItemFiguresItem = TypedDict(
+    "GetSegmentChangesResponseDataChangesItemFiguresItem",
+    {
+        "key": str,
+        "value": int,
+        "prev": int,
+    },
+    total=False,
+)
+
+GetSegmentChangesResponseDataChangesItem = TypedDict(
+    "GetSegmentChangesResponseDataChangesItem",
+    {
+        "segment_id": str,
+        "segment": str,
+        "cvr": str,
+        "name": str,
+        "kind": str,
+        "at": str,
+        "figures": List[GetSegmentChangesResponseDataChangesItemFiguresItem],
+    },
+    total=False,
+)
+
+GetSegmentChangesResponseData = TypedDict(
+    "GetSegmentChangesResponseData",
+    {
+        "since": str,
+        "changes": List[GetSegmentChangesResponseDataChangesItem],
+    },
+    total=False,
+)
+
+GetSegmentChangesResponse = TypedDict(
+    "GetSegmentChangesResponse",
+    {
+        "data": GetSegmentChangesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataFilters = TypedDict(
+    "GetSegmentMembersResponseDataFilters",
+    {
+        "sectors": List[str],
+        "gross_profit_min": int,
+        "growth_min": float,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataWeek = TypedDict(
+    "GetSegmentMembersResponseDataWeek",
+    {
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataSeriesItem = TypedDict(
+    "GetSegmentMembersResponseDataSeriesItem",
+    {
+        "day": str,
+        "members": int,
+        "entered": int,
+        "exited": int,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataItemsItem = TypedDict(
+    "GetSegmentMembersResponseDataItemsItem",
+    {
+        "cvr": str,
+        "name": str,
+        "since": str,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataChangesItem = TypedDict(
+    "GetSegmentMembersResponseDataChangesItem",
+    {
+        "cvr": str,
+        "name": str,
+        "kind": str,
+        "at": str,
+        "status": Any,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseDataPaging = TypedDict(
+    "GetSegmentMembersResponseDataPaging",
+    {
+        "offset": int,
+        "limit": int,
+        "returned": int,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponseData = TypedDict(
+    "GetSegmentMembersResponseData",
+    {
+        "id": str,
+        "name": str,
+        "filters": GetSegmentMembersResponseDataFilters,
+        "shared": bool,
+        "mine": bool,
+        "owner": Any,
+        "from_list": Any,
+        "members": int,
+        "total": int,
+        "capped": bool,
+        "recomputed_at": str,
+        "pending": bool,
+        "created_at": str,
+        "updated_at": str,
+        "followed": bool,
+        "week": GetSegmentMembersResponseDataWeek,
+        "series": List[GetSegmentMembersResponseDataSeriesItem],
+        "items": List[GetSegmentMembersResponseDataItemsItem],
+        "changes": List[GetSegmentMembersResponseDataChangesItem],
+        "paging": GetSegmentMembersResponseDataPaging,
+    },
+    total=False,
+)
+
+GetSegmentMembersResponse = TypedDict(
+    "GetSegmentMembersResponse",
+    {
+        "data": GetSegmentMembersResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+ListPipelinesResponseDataCaps = TypedDict(
+    "ListPipelinesResponseDataCaps",
+    {
+        "pipelines": int,
+        "cards": int,
+        "stages": int,
+        "team": bool,
+    },
+    total=False,
+)
+
+ListPipelinesResponseDataPipelinesItemStagesItem = TypedDict(
+    "ListPipelinesResponseDataPipelinesItemStagesItem",
+    {
+        "id": str,
+        "name": str,
+        "outcome": str,
+        "position": int,
+        "probability": float,
+        "rot_days": Any,
+        "count": int,
+    },
+    total=False,
+)
+
+ListPipelinesResponseDataPipelinesItem = TypedDict(
+    "ListPipelinesResponseDataPipelinesItem",
+    {
+        "id": str,
+        "name": str,
+        "template": str,
+        "shared": bool,
+        "mine": bool,
+        "owner": Any,
+        "created_at": str,
+        "updated_at": str,
+        "stages": List[ListPipelinesResponseDataPipelinesItemStagesItem],
+        "cards": int,
+    },
+    total=False,
+)
+
+ListPipelinesResponseData = TypedDict(
+    "ListPipelinesResponseData",
+    {
+        "locked": bool,
+        "caps": ListPipelinesResponseDataCaps,
+        "pipelines": List[ListPipelinesResponseDataPipelinesItem],
+    },
+    total=False,
+)
+
+ListPipelinesResponse = TypedDict(
+    "ListPipelinesResponse",
+    {
+        "data": ListPipelinesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataStagesItem = TypedDict(
+    "GetPipelineResponseDataStagesItem",
+    {
+        "id": str,
+        "name": str,
+        "outcome": str,
+        "position": int,
+        "probability": float,
+        "rot_days": Any,
+        "count": int,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataItemsItemContact = TypedDict(
+    "GetPipelineResponseDataItemsItemContact",
+    {
+        "name": Any,
+        "role": Any,
+        "email": Any,
+        "phone": Any,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataItemsItemEventsItem = TypedDict(
+    "GetPipelineResponseDataItemsItemEventsItem",
+    {
+        "kind": str,
+        "title": str,
+        "date": str,
+        "weight": int,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataItemsItem = TypedDict(
+    "GetPipelineResponseDataItemsItem",
+    {
+        "id": str,
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "stage_id": str,
+        "assignee": Any,
+        "assignee_email": Any,
+        "next_step": str,
+        "due_on": str,
+        "position": int,
+        "source": str,
+        "added_at": str,
+        "moved_at": str,
+        "seen_at": str,
+        "value_dkk": int,
+        "probability": float,
+        "contact": GetPipelineResponseDataItemsItemContact,
+        "notes": int,
+        "events": List[GetPipelineResponseDataItemsItemEventsItem],
+        "hot": bool,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataStageStatsStagesItem = TypedDict(
+    "GetPipelineResponseDataStageStatsStagesItem",
+    {
+        "stage_id": str,
+        "entered": int,
+        "exited": int,
+        "avg_days": float,
+        "median_days": int,
+        "now": int,
+        "now_median_days": int,
+        "stale": int,
+        "rot_days": int,
+        "converted": int,
+        "conversion": float,
+    },
+    total=False,
+)
+
+GetPipelineResponseDataStageStats = TypedDict(
+    "GetPipelineResponseDataStageStats",
+    {
+        "moves": int,
+        "since": str,
+        "rot_days_default": int,
+        "stages": List[GetPipelineResponseDataStageStatsStagesItem],
+    },
+    total=False,
+)
+
+GetPipelineResponseData = TypedDict(
+    "GetPipelineResponseData",
+    {
+        "id": str,
+        "name": str,
+        "template": str,
+        "shared": bool,
+        "mine": bool,
+        "owner": Any,
+        "created_at": str,
+        "updated_at": str,
+        "stages": List[GetPipelineResponseDataStagesItem],
+        "cards": int,
+        "people": List[Any],
+        "items": List[GetPipelineResponseDataItemsItem],
+        "stage_stats": GetPipelineResponseDataStageStats,
+    },
+    total=False,
+)
+
+GetPipelineResponse = TypedDict(
+    "GetPipelineResponse",
+    {
+        "data": GetPipelineResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+MovePipelineItemResponseDataCardContact = TypedDict(
+    "MovePipelineItemResponseDataCardContact",
+    {
+        "name": Any,
+        "role": Any,
+        "email": Any,
+        "phone": Any,
+    },
+    total=False,
+)
+
+MovePipelineItemResponseDataCardEventsItem = TypedDict(
+    "MovePipelineItemResponseDataCardEventsItem",
+    {
+        "kind": str,
+        "title": str,
+        "date": str,
+        "weight": int,
+    },
+    total=False,
+)
+
+MovePipelineItemResponseDataCard = TypedDict(
+    "MovePipelineItemResponseDataCard",
+    {
+        "id": str,
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "stage_id": str,
+        "assignee": Any,
+        "assignee_email": Any,
+        "next_step": str,
+        "due_on": str,
+        "position": int,
+        "source": str,
+        "added_at": str,
+        "moved_at": str,
+        "seen_at": str,
+        "value_dkk": int,
+        "probability": float,
+        "contact": MovePipelineItemResponseDataCardContact,
+        "notes": int,
+        "events": List[MovePipelineItemResponseDataCardEventsItem],
+        "hot": bool,
+    },
+    total=False,
+)
+
+MovePipelineItemResponseData = TypedDict(
+    "MovePipelineItemResponseData",
+    {
+        "ok": bool,
+        "card": MovePipelineItemResponseDataCard,
+    },
+    total=False,
+)
+
+MovePipelineItemResponse = TypedDict(
+    "MovePipelineItemResponse",
+    {
+        "data": MovePipelineItemResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+SetPipelineItemResponseDataCardContact = TypedDict(
+    "SetPipelineItemResponseDataCardContact",
+    {
+        "name": Any,
+        "role": Any,
+        "email": Any,
+        "phone": Any,
+    },
+    total=False,
+)
+
+SetPipelineItemResponseDataCardEventsItem = TypedDict(
+    "SetPipelineItemResponseDataCardEventsItem",
+    {
+        "kind": str,
+        "title": str,
+        "date": str,
+        "weight": int,
+    },
+    total=False,
+)
+
+SetPipelineItemResponseDataCard = TypedDict(
+    "SetPipelineItemResponseDataCard",
+    {
+        "id": str,
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "stage_id": str,
+        "assignee": Any,
+        "assignee_email": Any,
+        "next_step": str,
+        "due_on": str,
+        "position": int,
+        "source": str,
+        "added_at": str,
+        "moved_at": str,
+        "seen_at": str,
+        "value_dkk": int,
+        "probability": float,
+        "contact": SetPipelineItemResponseDataCardContact,
+        "notes": int,
+        "events": List[SetPipelineItemResponseDataCardEventsItem],
+        "hot": bool,
+    },
+    total=False,
+)
+
+SetPipelineItemResponseData = TypedDict(
+    "SetPipelineItemResponseData",
+    {
+        "ok": bool,
+        "card": SetPipelineItemResponseDataCard,
+    },
+    total=False,
+)
+
+SetPipelineItemResponse = TypedDict(
+    "SetPipelineItemResponse",
+    {
+        "data": SetPipelineItemResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
 GetCompanyRegisterResponseDataRegisterAddress = TypedDict(
     "GetCompanyRegisterResponseDataRegisterAddress",
     {
@@ -2949,6 +4982,48 @@ GetCompanyRegisterResponse = TypedDict(
     total=False,
 )
 
+GetCompanyPeopleResponseDataCountsChanges24mBoard = TypedDict(
+    "GetCompanyPeopleResponseDataCountsChanges24mBoard",
+    {
+        "joined": int,
+        "left": int,
+    },
+    total=False,
+)
+
+GetCompanyPeopleResponseDataCountsChanges24mExecutives = TypedDict(
+    "GetCompanyPeopleResponseDataCountsChanges24mExecutives",
+    {
+        "joined": int,
+        "left": int,
+    },
+    total=False,
+)
+
+GetCompanyPeopleResponseDataCountsChanges24m = TypedDict(
+    "GetCompanyPeopleResponseDataCountsChanges24m",
+    {
+        "since": str,
+        "board": GetCompanyPeopleResponseDataCountsChanges24mBoard,
+        "executives": GetCompanyPeopleResponseDataCountsChanges24mExecutives,
+    },
+    total=False,
+)
+
+GetCompanyPeopleResponseDataCounts = TypedDict(
+    "GetCompanyPeopleResponseDataCounts",
+    {
+        "executives": int,
+        "board": int,
+        "board_deputies": int,
+        "owners": int,
+        "founders": int,
+        "share_capital_changes": int,
+        "changes_24m": GetCompanyPeopleResponseDataCountsChanges24m,
+    },
+    total=False,
+)
+
 GetCompanyPeopleResponseDataCurrentItem = TypedDict(
     "GetCompanyPeopleResponseDataCurrentItem",
     {
@@ -2971,6 +5046,7 @@ GetCompanyPeopleResponseData = TypedDict(
     "GetCompanyPeopleResponseData",
     {
         "cvr": str,
+        "counts": GetCompanyPeopleResponseDataCounts,
         "current": List[GetCompanyPeopleResponseDataCurrentItem],
         "former": List[Any],
         "share_capital": List[Any],
@@ -3056,11 +5132,26 @@ GetOwnershipResponse = TypedDict(
 GetValuationResponseDataLatestRound = TypedDict(
     "GetValuationResponseDataLatestRound",
     {
-        "effective_on": str,
+        "no": int,
+        "ordinal": int,
+        "from": str,
+        "to": str,
+        "tranches": int,
+        "kind": str,
         "investment": int,
-        "pre_money": int,
-        "post_money": int,
-        "price_per_100": int,
+        "pre": int,
+        "post": int,
+        "pricePer100": int,
+        "pricePer100Adjusted": int,
+        "stage": str,
+        "stageKind": str,
+        "stageConfidence": str,
+        "newSharePct": float,
+        "stepUpKr": int,
+        "stepUpPct": float,
+        "priceChangePct": float,
+        "monthsSincePrevious": float,
+        "annualisedPct": float,
     },
     total=False,
 )
@@ -3068,7 +5159,17 @@ GetValuationResponseDataLatestRound = TypedDict(
 GetValuationResponseDataSummary = TypedDict(
     "GetValuationResponseDataSummary",
     {
+        "rounds": int,
         "raised": int,
+        "firstPost": int,
+        "latestPost": int,
+        "latestOn": str,
+        "growthPct": int,
+        "annualisedPct": float,
+        "firstPre": int,
+        "latestPre": int,
+        "growthPctPre": float,
+        "annualisedPctPre": float,
     },
     total=False,
 )
@@ -3104,6 +5205,74 @@ GetValuationResponseDataPaidIn = TypedDict(
     total=False,
 )
 
+GetValuationResponseDataRoundsItem = TypedDict(
+    "GetValuationResponseDataRoundsItem",
+    {
+        "no": int,
+        "ordinal": int,
+        "from": str,
+        "to": str,
+        "tranches": int,
+        "kind": str,
+        "investment": int,
+        "pre": int,
+        "post": int,
+        "pricePer100": int,
+        "pricePer100Adjusted": int,
+        "stage": str,
+        "stageKind": str,
+        "stageConfidence": str,
+        "newSharePct": float,
+        "stepUpKr": int,
+        "stepUpPct": float,
+        "priceChangePct": float,
+        "monthsSincePrevious": float,
+        "annualisedPct": float,
+    },
+    total=False,
+)
+
+GetValuationResponseDataOwnershipNowItem = TypedDict(
+    "GetValuationResponseDataOwnershipNowItem",
+    {
+        "key": str,
+        "label": str,
+        "nominal": int,
+        "pct": float,
+    },
+    total=False,
+)
+
+GetValuationResponseDataMarketValueShareClassesItem = TypedDict(
+    "GetValuationResponseDataMarketValueShareClassesItem",
+    {
+        "name": str,
+        "amount_dkk": int,
+    },
+    total=False,
+)
+
+GetValuationResponseDataMarketValueMonthlyItem = TypedDict(
+    "GetValuationResponseDataMarketValueMonthlyItem",
+    {
+        "month": str,
+        "amount_dkk": int,
+    },
+    total=False,
+)
+
+GetValuationResponseDataMarketValue = TypedDict(
+    "GetValuationResponseDataMarketValue",
+    {
+        "month": str,
+        "amount_dkk": int,
+        "share_classes": List[GetValuationResponseDataMarketValueShareClassesItem],
+        "monthly": List[GetValuationResponseDataMarketValueMonthlyItem],
+        "source": str,
+    },
+    total=False,
+)
+
 GetValuationResponseData = TypedDict(
     "GetValuationResponseData",
     {
@@ -3113,8 +5282,9 @@ GetValuationResponseData = TypedDict(
         "summary": GetValuationResponseDataSummary,
         "raised_priced": GetValuationResponseDataRaisedPriced,
         "paid_in": GetValuationResponseDataPaidIn,
-        "rounds": List[Any],
-        "ownership_now": List[Any],
+        "rounds": List[GetValuationResponseDataRoundsItem],
+        "ownership_now": List[GetValuationResponseDataOwnershipNowItem],
+        "market_value": GetValuationResponseDataMarketValue,
         "note": str,
     },
     total=False,
@@ -3129,15 +5299,13 @@ GetValuationResponse = TypedDict(
     total=False,
 )
 
-GetPeersResponseDataBasis = TypedDict(
-    "GetPeersResponseDataBasis",
+GetPeersResponseDataBasisDetail = TypedDict(
+    "GetPeersResponseDataBasisDetail",
     {
-        "tag": Any,
+        "method": str,
+        "level": int,
         "code": str,
         "text": str,
-        "level": int,
-        "by_vertical": bool,
-        "head_office": bool,
     },
     total=False,
 )
@@ -3160,6 +5328,7 @@ GetPeersResponseDataPeersItem = TypedDict(
         "total_assets": int,
         "solvency": float,
         "employees": int,
+        "reason": str,
     },
     total=False,
 )
@@ -3167,7 +5336,10 @@ GetPeersResponseDataPeersItem = TypedDict(
 GetPeersResponseData = TypedDict(
     "GetPeersResponseData",
     {
-        "basis": GetPeersResponseDataBasis,
+        "cvr": str,
+        "method": str,
+        "basis": str,
+        "basis_detail": GetPeersResponseDataBasisDetail,
         "peers": List[GetPeersResponseDataPeersItem],
     },
     total=False,
@@ -3182,6 +5354,16 @@ GetPeersResponse = TypedDict(
     total=False,
 )
 
+SearchPeopleResponseDataResultsItemTopRolesItem = TypedDict(
+    "SearchPeopleResponseDataResultsItemTopRolesItem",
+    {
+        "company": str,
+        "cvr": str,
+        "role": str,
+    },
+    total=False,
+)
+
 SearchPeopleResponseDataResultsItem = TypedDict(
     "SearchPeopleResponseDataResultsItem",
     {
@@ -3189,7 +5371,7 @@ SearchPeopleResponseDataResultsItem = TypedDict(
         "name": str,
         "exact": bool,
         "current_roles": int,
-        "top_roles": List[str],
+        "top_roles": List[SearchPeopleResponseDataResultsItemTopRolesItem],
     },
     total=False,
 )
@@ -3233,6 +5415,8 @@ GetPersonResponseDataCounts = TypedDict(
     {
         "current": int,
         "former": int,
+        "companies": int,
+        "listed_companies": int,
     },
     total=False,
 )
@@ -3267,11 +5451,25 @@ GetPersonNetworkResponseDataFocus = TypedDict(
     total=False,
 )
 
+GetPersonNetworkResponseDataTotals = TypedDict(
+    "GetPersonNetworkResponseDataTotals",
+    {
+        "companies": int,
+        "listed_companies": int,
+        "people": int,
+    },
+    total=False,
+)
+
 GetPersonNetworkResponseDataCompaniesItem = TypedDict(
     "GetPersonNetworkResponseDataCompaniesItem",
     {
         "cvr": str,
         "name": str,
+        "roles": List[str],
+        "people": int,
+        "listed": bool,
+        "current": bool,
     },
     total=False,
 )
@@ -3281,6 +5479,9 @@ GetPersonNetworkResponseDataPeopleItem = TypedDict(
     {
         "id": str,
         "name": str,
+        "shared": int,
+        "cvrs": List[str],
+        "current": bool,
     },
     total=False,
 )
@@ -3289,9 +5490,11 @@ GetPersonNetworkResponseData = TypedDict(
     "GetPersonNetworkResponseData",
     {
         "focus": GetPersonNetworkResponseDataFocus,
+        "totals": GetPersonNetworkResponseDataTotals,
         "companies": List[GetPersonNetworkResponseDataCompaniesItem],
         "people": List[GetPersonNetworkResponseDataPeopleItem],
         "truncated": bool,
+        "note": str,
     },
     total=False,
 )
@@ -3416,7 +5619,7 @@ GetPersonBriefResponseDataFactsCurrent = TypedDict(
     {
         "roles": int,
         "companies": int,
-        "owner": str,
+        "owner": int,
         "executive": int,
         "board": int,
     },
@@ -3434,15 +5637,25 @@ GetPersonBriefResponseDataFacts = TypedDict(
     total=False,
 )
 
-GetPersonBriefResponseDataBalanceCompaniesItem = TypedDict(
-    "GetPersonBriefResponseDataBalanceCompaniesItem",
+GetPersonBriefResponseDataBalanceItemsItem = TypedDict(
+    "GetPersonBriefResponseDataBalanceItemsItem",
     {
         "cvr": str,
         "name": str,
+        "form": str,
+        "direct": bool,
+        "depth": int,
         "share_low": float,
         "share_high": float,
-        "equity": int,
+        "scope": str,
+        "currency": str,
         "period_end": str,
+        "equity_total": int,
+        "equity_low": int,
+        "equity_high": int,
+        "assets": int,
+        "liabilities": int,
+        "net_profit": int,
     },
     total=False,
 )
@@ -3451,9 +5664,17 @@ GetPersonBriefResponseDataBalance = TypedDict(
     "GetPersonBriefResponseDataBalance",
     {
         "locked": bool,
-        "low": int,
-        "high": int,
-        "companies": List[GetPersonBriefResponseDataBalanceCompaniesItem],
+        "asof": str,
+        "companies": int,
+        "direct": int,
+        "via_holding": int,
+        "equity_low": int,
+        "equity_high": int,
+        "assets_low": int,
+        "assets_high": int,
+        "liabilities_low": int,
+        "liabilities_high": int,
+        "items": List[GetPersonBriefResponseDataBalanceItemsItem],
     },
     total=False,
 )
@@ -3545,10 +5766,13 @@ GetPersonClimateResponseDataOwnershipItem = TypedDict(
         "share_low": float,
         "share_high": float,
         "year": int,
-        "source": str,
-        "tonnes": int,
+        "direct": bool,
+        "depth": int,
+        "verified_t": int,
+        "prev_t": int,
         "weighted_low": int,
         "weighted_high": int,
+        "unknown_share": bool,
     },
     total=False,
 )
@@ -3824,6 +6048,47 @@ GetPrivateOwnerResponse = TypedDict(
     total=False,
 )
 
+FindCompanyByContactResponseDataHitsItem = TypedDict(
+    "FindCompanyByContactResponseDataHitsItem",
+    {
+        "cvr": str,
+        "name": str,
+        "status": str,
+        "active": bool,
+        "company_form": str,
+        "municipality": str,
+        "advertising_protected": bool,
+        "current": bool,
+        "valid_from": str,
+        "valid_to": Any,
+        "url": str,
+    },
+    total=False,
+)
+
+FindCompanyByContactResponseData = TypedDict(
+    "FindCompanyByContactResponseData",
+    {
+        "kind": str,
+        "query": str,
+        "count": int,
+        "shared": bool,
+        "hits": List[FindCompanyByContactResponseDataHitsItem],
+        "method": str,
+        "source": str,
+    },
+    total=False,
+)
+
+FindCompanyByContactResponse = TypedDict(
+    "FindCompanyByContactResponse",
+    {
+        "data": FindCompanyByContactResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
 GetPersonPathResponseDataPathItem = TypedDict(
     "GetPersonPathResponseDataPathItem",
     {
@@ -3918,6 +6183,15 @@ GetInvestorsResponseDataKindsItem = TypedDict(
     total=False,
 )
 
+GetInvestorsResponseDataRowsItemSectorsItem = TypedDict(
+    "GetInvestorsResponseDataRowsItemSectorsItem",
+    {
+        "tag": str,
+        "deals": int,
+    },
+    total=False,
+)
+
 GetInvestorsResponseDataRowsItem = TypedDict(
     "GetInvestorsResponseDataRowsItem",
     {
@@ -3932,7 +6206,7 @@ GetInvestorsResponseDataRowsItem = TypedDict(
         "invested": int,
         "median_ticket": int,
         "latest": str,
-        "sectors": List[str],
+        "sectors": List[GetInvestorsResponseDataRowsItemSectorsItem],
     },
     total=False,
 )
@@ -3981,7 +6255,7 @@ GetInvestorResponseDataHoldingsTotals = TypedDict(
         "companies": int,
         "deals": int,
         "invested": int,
-        "owner": str,
+        "owner": int,
         "out": int,
         "bankrupt": int,
         "closed": int,
@@ -4246,18 +6520,55 @@ GetCalendarResponse = TypedDict(
 CompareCompaniesResponseDataCompaniesT12345678ItemItems = TypedDict(
     "CompareCompaniesResponseDataCompaniesT12345678ItemItems",
     {
+        "revenue": float,
         "gross_profit": int,
         "employee_expenses": int,
+        "depreciation": float,
         "ebit": int,
+        "profit_before_tax": float,
+        "tax": float,
         "net_profit": int,
+        "noncurrent_assets": float,
+        "current_assets": float,
+        "cash": int,
         "total_assets": int,
         "equity": int,
-        "cash": int,
+        "share_capital": float,
+        "provisions": float,
+        "longterm_liabilities": float,
+        "shortterm_liabilities": float,
         "employees": int,
+        "intangible_assets": float,
         "property_plant_equipment": int,
+        "financial_noncurrent_assets": float,
+        "inventories": float,
         "receivables": int,
         "trade_receivables": int,
+        "securities": float,
+        "prepayments": float,
         "trade_payables": int,
+        "payables_group": float,
+        "dividend_proposed": float,
+        "dividend_paid": float,
+        "cf_operating": float,
+        "cf_investing": float,
+        "cf_financing": float,
+        "investments_group": float,
+        "investments_associates": float,
+        "goodwill": float,
+        "income_group": float,
+        "income_associates": float,
+        "income_group_associates": float,
+        "gain_disposal_investments": float,
+        "acquisitions_paid": float,
+        "disposals_received": float,
+        "acquisition_cost": float,
+        "acquisition_goodwill": float,
+        "acquisition_net_assets": float,
+        "additions_investments_group": float,
+        "additions_investments_associates": float,
+        "disposals_investments_group": float,
+        "disposals_investments_associates": float,
     },
     total=False,
 )
@@ -4284,18 +6595,55 @@ CompareCompaniesResponseDataCompaniesT12345678Item = TypedDict(
 CompareCompaniesResponseDataCompaniesT87654321ItemItems = TypedDict(
     "CompareCompaniesResponseDataCompaniesT87654321ItemItems",
     {
+        "revenue": float,
         "gross_profit": int,
         "employee_expenses": int,
+        "depreciation": float,
         "ebit": int,
+        "profit_before_tax": float,
+        "tax": float,
         "net_profit": int,
+        "noncurrent_assets": float,
+        "current_assets": float,
+        "cash": int,
         "total_assets": int,
         "equity": int,
-        "cash": int,
+        "share_capital": float,
+        "provisions": float,
+        "longterm_liabilities": float,
+        "shortterm_liabilities": float,
         "employees": int,
+        "intangible_assets": float,
         "property_plant_equipment": int,
+        "financial_noncurrent_assets": float,
+        "inventories": float,
         "receivables": int,
         "trade_receivables": int,
+        "securities": float,
+        "prepayments": float,
         "trade_payables": int,
+        "payables_group": float,
+        "dividend_proposed": float,
+        "dividend_paid": float,
+        "cf_operating": float,
+        "cf_investing": float,
+        "cf_financing": float,
+        "investments_group": float,
+        "investments_associates": float,
+        "goodwill": float,
+        "income_group": float,
+        "income_associates": float,
+        "income_group_associates": float,
+        "gain_disposal_investments": float,
+        "acquisitions_paid": float,
+        "disposals_received": float,
+        "acquisition_cost": float,
+        "acquisition_goodwill": float,
+        "acquisition_net_assets": float,
+        "additions_investments_group": float,
+        "additions_investments_associates": float,
+        "disposals_investments_group": float,
+        "disposals_investments_associates": float,
     },
     total=False,
 )
@@ -4340,6 +6688,48 @@ CompareCompaniesResponse = TypedDict(
     "CompareCompaniesResponse",
     {
         "data": CompareCompaniesResponseData,
+        "meta": Meta,
+    },
+    total=False,
+)
+
+ScreenKycResponseDataCompaniesItem = TypedDict(
+    "ScreenKycResponseDataCompaniesItem",
+    {
+        "cvr": str,
+        "found": bool,
+        "name": str,
+        "overall": str,
+        "sanctions": str,
+        "confirmed": int,
+        "possible": int,
+        "insolvency": str,
+        "lei": str,
+        "late_open": int,
+        "url": str,
+    },
+    total=False,
+)
+
+ScreenKycResponseData = TypedDict(
+    "ScreenKycResponseData",
+    {
+        "checked_at": str,
+        "count": int,
+        "hit": int,
+        "attention": int,
+        "clear": int,
+        "not_found": int,
+        "companies": List[ScreenKycResponseDataCompaniesItem],
+        "note": str,
+    },
+    total=False,
+)
+
+ScreenKycResponse = TypedDict(
+    "ScreenKycResponse",
+    {
+        "data": ScreenKycResponseData,
         "meta": Meta,
     },
     total=False,
@@ -5764,6 +8154,13 @@ GetSectorBenchmarkResponseDataSectorQuantilesSolvency = TypedDict(
     "GetSectorBenchmarkResponseDataSectorQuantilesSolvency",
     {
         "n": int,
+        "p5": float,
+        "p10": float,
+        "p25": float,
+        "median": float,
+        "p75": float,
+        "p90": float,
+        "p95": float,
         "q": List[float],
     },
     total=False,
@@ -5781,6 +8178,13 @@ GetSectorBenchmarkResponseDataAllQuantilesSolvency = TypedDict(
     "GetSectorBenchmarkResponseDataAllQuantilesSolvency",
     {
         "n": int,
+        "p5": float,
+        "p10": float,
+        "p25": float,
+        "median": float,
+        "p75": float,
+        "p90": float,
+        "p95": float,
         "q": List[float],
     },
     total=False,
@@ -5800,6 +8204,7 @@ GetSectorBenchmarkResponseData = TypedDict(
         "sector": str,
         "sector_quantiles": GetSectorBenchmarkResponseDataSectorQuantiles,
         "all_quantiles": GetSectorBenchmarkResponseDataAllQuantiles,
+        "basis": str,
     },
     total=False,
 )
@@ -5824,6 +8229,28 @@ EstimateValueResponseDataMethodsItem = TypedDict(
     total=False,
 )
 
+EstimateValueResponseDataDanishRounds = TypedDict(
+    "EstimateValueResponseDataDanishRounds",
+    {
+        "sector": str,
+        "rounds": int,
+        "median_post_money_to_revenue": float,
+        "p25": float,
+        "p75": float,
+    },
+    total=False,
+)
+
+EstimateValueResponseDataDcf = TypedDict(
+    "EstimateValueResponseDataDcf",
+    {
+        "discount_rate": float,
+        "terminal_growth": float,
+        "enterprise": int,
+    },
+    total=False,
+)
+
 EstimateValueResponseData = TypedDict(
     "EstimateValueResponseData",
     {
@@ -5833,7 +8260,11 @@ EstimateValueResponseData = TypedDict(
         "mid": int,
         "high": int,
         "methods": List[EstimateValueResponseDataMethodsItem],
+        "danish_rounds": EstimateValueResponseDataDanishRounds,
+        "enterprise_value": int,
+        "dcf": EstimateValueResponseDataDcf,
         "source": str,
+        "note": str,
     },
     total=False,
 )
@@ -5926,30 +8357,7 @@ FindSimilarCompaniesResponseDataSeedsItem = TypedDict(
         "founded_year": int,
         "tags": List[str],
         "municipality": str,
-    },
-    total=False,
-)
-
-FindSimilarCompaniesResponseDataProfileIndustriesItem = TypedDict(
-    "FindSimilarCompaniesResponseDataProfileIndustriesItem",
-    {
-        "code": str,
-        "text": str,
-        "n": int,
-    },
-    total=False,
-)
-
-FindSimilarCompaniesResponseDataProfile = TypedDict(
-    "FindSimilarCompaniesResponseDataProfile",
-    {
-        "n": int,
-        "gross_profit": int,
-        "growth": float,
-        "employees": int,
-        "founded_year": int,
-        "industries": List[FindSimilarCompaniesResponseDataProfileIndustriesItem],
-        "tags": List[str],
+        "has_vector": bool,
     },
     total=False,
 )
@@ -5957,12 +8365,42 @@ FindSimilarCompaniesResponseDataProfile = TypedDict(
 FindSimilarCompaniesResponseDataWeights = TypedDict(
     "FindSimilarCompaniesResponseDataWeights",
     {
-        "industry": int,
-        "size": int,
-        "growth": int,
-        "employees": int,
-        "age": int,
-        "model": int,
+        "text": float,
+        "industry": float,
+        "keywords": float,
+        "tags": float,
+        "size": float,
+    },
+    total=False,
+)
+
+FindSimilarCompaniesResponseDataRowsItemBecauseIndustry = TypedDict(
+    "FindSimilarCompaniesResponseDataRowsItemBecauseIndustry",
+    {
+        "level": int,
+        "via": str,
+        "code": str,
+        "text": Any,
+    },
+    total=False,
+)
+
+FindSimilarCompaniesResponseDataRowsItemBecause = TypedDict(
+    "FindSimilarCompaniesResponseDataRowsItemBecause",
+    {
+        "industry": FindSimilarCompaniesResponseDataRowsItemBecauseIndustry,
+        "keywords": List[str],
+        "tags": List[str],
+    },
+    total=False,
+)
+
+FindSimilarCompaniesResponseDataRowsItemPartsText = TypedDict(
+    "FindSimilarCompaniesResponseDataRowsItemPartsText",
+    {
+        "points": int,
+        "max": int,
+        "cosine": float,
     },
     total=False,
 )
@@ -5973,7 +8411,25 @@ FindSimilarCompaniesResponseDataRowsItemPartsIndustry = TypedDict(
         "points": int,
         "max": int,
         "match": str,
-        "same": int,
+        "via": str,
+    },
+    total=False,
+)
+
+FindSimilarCompaniesResponseDataRowsItemPartsKeywords = TypedDict(
+    "FindSimilarCompaniesResponseDataRowsItemPartsKeywords",
+    {
+        "points": int,
+        "max": int,
+    },
+    total=False,
+)
+
+FindSimilarCompaniesResponseDataRowsItemPartsTags = TypedDict(
+    "FindSimilarCompaniesResponseDataRowsItemPartsTags",
+    {
+        "points": int,
+        "max": int,
     },
     total=False,
 )
@@ -5987,52 +8443,14 @@ FindSimilarCompaniesResponseDataRowsItemPartsSize = TypedDict(
     total=False,
 )
 
-FindSimilarCompaniesResponseDataRowsItemPartsGrowth = TypedDict(
-    "FindSimilarCompaniesResponseDataRowsItemPartsGrowth",
-    {
-        "points": int,
-        "max": int,
-    },
-    total=False,
-)
-
-FindSimilarCompaniesResponseDataRowsItemPartsEmployees = TypedDict(
-    "FindSimilarCompaniesResponseDataRowsItemPartsEmployees",
-    {
-        "points": int,
-        "max": int,
-    },
-    total=False,
-)
-
-FindSimilarCompaniesResponseDataRowsItemPartsAge = TypedDict(
-    "FindSimilarCompaniesResponseDataRowsItemPartsAge",
-    {
-        "points": int,
-        "max": int,
-    },
-    total=False,
-)
-
-FindSimilarCompaniesResponseDataRowsItemPartsModel = TypedDict(
-    "FindSimilarCompaniesResponseDataRowsItemPartsModel",
-    {
-        "points": int,
-        "max": int,
-        "tags": List[str],
-    },
-    total=False,
-)
-
 FindSimilarCompaniesResponseDataRowsItemParts = TypedDict(
     "FindSimilarCompaniesResponseDataRowsItemParts",
     {
+        "text": FindSimilarCompaniesResponseDataRowsItemPartsText,
         "industry": FindSimilarCompaniesResponseDataRowsItemPartsIndustry,
+        "keywords": FindSimilarCompaniesResponseDataRowsItemPartsKeywords,
+        "tags": FindSimilarCompaniesResponseDataRowsItemPartsTags,
         "size": FindSimilarCompaniesResponseDataRowsItemPartsSize,
-        "growth": FindSimilarCompaniesResponseDataRowsItemPartsGrowth,
-        "employees": FindSimilarCompaniesResponseDataRowsItemPartsEmployees,
-        "age": FindSimilarCompaniesResponseDataRowsItemPartsAge,
-        "model": FindSimilarCompaniesResponseDataRowsItemPartsModel,
     },
     total=False,
 )
@@ -6050,6 +8468,12 @@ FindSimilarCompaniesResponseDataRowsItem = TypedDict(
         "growth": float,
         "employees": int,
         "similarity": int,
+        "activity": int,
+        "basis": str,
+        "text_similarity": float,
+        "shared_keywords": List[str],
+        "because": FindSimilarCompaniesResponseDataRowsItemBecause,
+        "reason": str,
         "parts": FindSimilarCompaniesResponseDataRowsItemParts,
     },
     total=False,
@@ -6058,11 +8482,13 @@ FindSimilarCompaniesResponseDataRowsItem = TypedDict(
 FindSimilarCompaniesResponseData = TypedDict(
     "FindSimilarCompaniesResponseData",
     {
+        "basis": str,
+        "version": int,
+        "match_size": bool,
         "built_at": str,
         "compared": int,
         "missing": List[Any],
         "seeds": List[FindSimilarCompaniesResponseDataSeedsItem],
-        "profile": FindSimilarCompaniesResponseDataProfile,
         "weights": FindSimilarCompaniesResponseDataWeights,
         "rows": List[FindSimilarCompaniesResponseDataRowsItem],
         "method": str,
@@ -7033,6 +9459,22 @@ GetUsageResponseDataByDay = TypedDict(
     total=False,
 )
 
+GetUsageResponseDataCredits = TypedDict(
+    "GetUsageResponseDataCredits",
+    {
+        "plan": str,
+        "included_left": int,
+        "balance": int,
+        "available": int,
+        "allowance": int,
+        "used_this_month": int,
+        "used_by_key_this_month": int,
+        "renews_on": str,
+        "shared": bool,
+    },
+    total=False,
+)
+
 GetUsageResponseData = TypedDict(
     "GetUsageResponseData",
     {
@@ -7045,6 +9487,7 @@ GetUsageResponseData = TypedDict(
         "used": int,
         "by_endpoint": GetUsageResponseDataByEndpoint,
         "by_day": GetUsageResponseDataByDay,
+        "credits": GetUsageResponseDataCredits,
     },
     total=False,
 )

@@ -20,6 +20,8 @@ from ._version import __version__
 DEFAULT_BASE_URL = "https://delemin.com/api/v1"
 TokenSource = Union[str, Callable[[], str]]
 AsyncTokenSource = Union[str, Callable[[], Union[str, Awaitable[str]]]]
+#: an answer to ``ask`` is written while you wait – an analysis of a whole group takes minutes
+ASK_TIMEOUT = 300.0
 
 
 class DeleminError(Exception):
@@ -124,7 +126,7 @@ def _retryable(status: int, method: str) -> bool:
 
 class _Base:
     def __init__(self, api_key: Optional[str], access_token: Any, base_url: str, max_retries: int, max_retry_delay: float,
-                 user_agent: Optional[str]):
+                 user_agent: Optional[str], timeout: Optional[float] = None):
         token = access_token if access_token is not None else (api_key or os.environ.get("DELEMIN_API_KEY"))
         if not token:
             raise DeleminError(0, "missing_key", "Pass api_key or access_token (or set DELEMIN_API_KEY).")
@@ -132,7 +134,12 @@ class _Base:
         self.base_url = base_url.rstrip("/")
         self.max_retries = max_retries
         self.max_retry_delay = max_retry_delay
+        self.timeout = timeout
         self._user_agent = f"delemin-python/{__version__}" + (f" {user_agent}" if user_agent else "")
+
+    def _timeout_of(self, operation: str) -> Optional[float]:
+        """``ask`` waits at least five minutes; the other operations as long as the client was told to."""
+        return max(self.timeout, ASK_TIMEOUT) if operation == "ask" and self.timeout is not None else None
 
     def _headers(self, token: str, body: bool) -> Dict[str, str]:
         h = {"Authorization": f"Bearer {token}", "Accept": "application/json", "User-Agent": self._user_agent}
@@ -154,13 +161,13 @@ class Delemin(_Base, _SyncOperations):
     ``call(operation_id, **params)`` reaches any operation by its operationId in the OpenAPI document.
 
     >>> delemin = Delemin()                      # reads DELEMIN_API_KEY
-    >>> delemin.get_company("24256790")["data"]["name"]
+    >>> delemin.get_company("59388517")["data"]["name"]
     """
 
     def __init__(self, api_key: Optional[str] = None, *, access_token: Optional[TokenSource] = None,
                  base_url: str = DEFAULT_BASE_URL, timeout: float = 60.0, max_retries: int = 3, max_retry_delay: float = 60.0,
                  user_agent: Optional[str] = None, http_client: Optional[httpx.Client] = None):
-        super().__init__(api_key, access_token, base_url, max_retries, max_retry_delay, user_agent)
+        super().__init__(api_key, access_token, base_url, max_retries, max_retry_delay, user_agent, timeout if http_client is None else None)
         self._http = http_client or httpx.Client(timeout=timeout)
         self._owns_http = http_client is None
         self.last_response: Optional[ResponseInfo] = None
@@ -187,7 +194,7 @@ class Delemin(_Base, _SyncOperations):
 
     def _call_op(self, operation: str, params: Dict[str, Any]) -> Any:
         method, path, query, body = _build(operation, params)
-        return self.request(method, path, query=query, json_body=body)
+        return self.request(method, path, query=query, json_body=body, timeout=self._timeout_of(operation))
 
     def request(self, method: str, path: str, *, query: Optional[Mapping[str, str]] = None, json_body: Any = None,
                 timeout: Optional[float] = None) -> Any:
@@ -226,7 +233,7 @@ class AsyncDelemin(_Base, _AsyncOperations):
     def __init__(self, api_key: Optional[str] = None, *, access_token: Optional[AsyncTokenSource] = None,
                  base_url: str = DEFAULT_BASE_URL, timeout: float = 60.0, max_retries: int = 3, max_retry_delay: float = 60.0,
                  user_agent: Optional[str] = None, http_client: Optional[httpx.AsyncClient] = None):
-        super().__init__(api_key, access_token, base_url, max_retries, max_retry_delay, user_agent)
+        super().__init__(api_key, access_token, base_url, max_retries, max_retry_delay, user_agent, timeout if http_client is None else None)
         self._http = http_client or httpx.AsyncClient(timeout=timeout)
         self._owns_http = http_client is None
         self.last_response: Optional[ResponseInfo] = None
@@ -251,7 +258,7 @@ class AsyncDelemin(_Base, _AsyncOperations):
 
     async def _call_op(self, operation: str, params: Dict[str, Any]) -> Any:
         method, path, query, body = _build(operation, params)
-        return await self.request(method, path, query=query, json_body=body)
+        return await self.request(method, path, query=query, json_body=body, timeout=self._timeout_of(operation))
 
     async def request(self, method: str, path: str, *, query: Optional[Mapping[str, str]] = None, json_body: Any = None,
                       timeout: Optional[float] = None) -> Any:

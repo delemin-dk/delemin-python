@@ -26,17 +26,17 @@ Create a key under **API-nøgler** at https://delemin.com/app/api and keep it ou
 from delemin import Delemin
 
 with Delemin() as delemin:                       # or Delemin("dlm_…")
-    company = delemin.get_company("24256790")
+    company = delemin.get_company("59388517")
     print(company["data"]["name"])
 
-    hits = delemin.search_companies("Novo Nordisk", limit=5)
+    hits = delemin.search_companies("FOSS A/S", limit=5)
     rows = delemin.screen_companies(municipalities="751", employees_min=100)   # Aarhus, 100+ employees
 
     # any operation by its operationId:
-    owners = delemin.call("get_ownership", cvr="24256790")
+    owners = delemin.call("get_ownership", cvr="59388517")
 
     # what the call cost and what is left of the quota:
-    data, info = delemin.call_with_response("get_financials", cvr="24256790")
+    data, info = delemin.call_with_response("get_financials", cvr="59388517")
     print(info.credits, info.remaining)
 ```
 
@@ -46,7 +46,7 @@ Asyncio:
 from delemin import AsyncDelemin
 
 async with AsyncDelemin() as delemin:
-    company = await delemin.get_company("24256790")
+    company = await delemin.get_company("59388517")
 ```
 
 Response types for your editor and type checker:
@@ -104,7 +104,7 @@ with trusted publishing (and attestations) once PyPI has a trusted publisher for
 Det officielle Python-SDK til **deleminAPI** – officielle data om danske selskaber fra de offentlige registre (CVR,
 årsrapporter, ejere og ledelse, kapital, Statstidende, ejendomme, offentlige kontrakter og tilskud). Installér med
 `pip install delemin`, opret en nøgle under **API-nøgler** på https://delemin.com/app/api, og kald
-`Delemin().get_company("24256790")`. Alle operationer har en typet metode; `call()` når dem alle ved deres operationId.
+`Delemin().get_company("59388517")`. Alle operationer har en typet metode; `call()` når dem alle ved deres operationId.
 Dokumentation: https://delemin.com/developers/docs.
 
 ---

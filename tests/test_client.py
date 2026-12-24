@@ -38,19 +38,19 @@ def client(handler, **kw):
 
 
 def test_path_query_and_key():
-    h, calls = mock(ok({"data": {"cvr": "24256790", "name": "NOVO NORDISK A/S"}}, **{"x-delemin-credits": "2", "x-ratelimit-remaining": "998"}))
+    h, calls = mock(ok({"data": {"cvr": "59388517", "name": "FOSS A/S"}}, **{"x-delemin-credits": "2", "x-ratelimit-remaining": "998"}))
     d = client(h)
-    data = d.get_company("24256790")
-    assert data["data"]["name"] == "NOVO NORDISK A/S"
-    assert str(calls[0].url) == "https://delemin.com/api/v1/companies/24256790"
+    data = d.get_company("59388517")
+    assert data["data"]["name"] == "FOSS A/S"
+    assert str(calls[0].url) == "https://delemin.com/api/v1/companies/59388517"
     assert calls[0].headers["authorization"] == "Bearer dlm_test"
     assert calls[0].headers["user-agent"].startswith("delemin-python/")
     assert d.last_response.credits == 2 and d.last_response.remaining == 998
 
     h, calls = mock(ok({"data": {"results": []}}))
-    client(h).search_companies("Novo Nordisk", limit=5)
+    client(h).search_companies("FOSS A/S", limit=5)
     assert calls[0].url.path == "/api/v1/companies"
-    assert dict(calls[0].url.params) == {"q": "Novo Nordisk", "limit": "5"}
+    assert dict(calls[0].url.params) == {"q": "FOSS A/S", "limit": "5"}
 
 
 def test_post_body_and_generic_call():
@@ -59,36 +59,36 @@ def test_post_body_and_generic_call():
     d.ask("Hvor mange ApS er der i Vejle?", limit=3)
     assert calls[0].method == "POST"
     assert json.loads(calls[0].content) == {"question": "Hvor mange ApS er der i Vejle?", "limit": 3}
-    _, info = d.call_with_response("get_financials", cvr="24256790")
-    assert calls[1].url.path == "/api/v1/companies/24256790/financials" and info.status == 200
+    _, info = d.call_with_response("get_financials", cvr="59388517")
+    assert calls[1].url.path == "/api/v1/companies/59388517/financials" and info.status == 200
 
 
 def test_access_token_function_is_asked_every_time():
     n = iter(range(1, 10))
     h, calls = mock(ok({}), ok({}))
     d = Delemin(access_token=lambda: f"tok{next(n)}", http_client=httpx.Client(transport=httpx.MockTransport(h)))
-    d.get_company("24256790")
-    d.get_company("24256790")
+    d.get_company("59388517")
+    d.get_company("59388517")
     assert [c.headers["authorization"] for c in calls] == ["Bearer tok1", "Bearer tok2"]
 
 
 def test_retries_429_with_retry_after():
     h, calls = mock(err(429, "rate_limited", **{"retry-after": "0"}), ok({"data": {"ok": 1}}))
-    assert client(h).get_company("24256790") == {"data": {"ok": 1}}
+    assert client(h).get_company("59388517") == {"data": {"ok": 1}}
     assert len(calls) == 2
 
 
 def test_gives_up_and_raises_the_api_error():
     h, calls = mock(*[err(429, "quota_exceeded", "Monthly quota used", **{"retry-after": "0"})] * 3)
     with pytest.raises(DeleminError) as e:
-        client(h, max_retries=2).get_company("24256790")
+        client(h, max_retries=2).get_company("59388517")
     assert e.value.status == 429 and e.value.code == "quota_exceeded" and len(calls) == 3
 
 
 def test_never_waits_longer_than_max_retry_delay():
     h, calls = mock(err(429, "rate_limited", **{"retry-after": "3600"}))
     with pytest.raises(DeleminError):
-        client(h).get_company("24256790")
+        client(h).get_company("59388517")
     assert len(calls) == 1
 
 
@@ -99,7 +99,7 @@ def test_404_not_retried_network_error_on_get_is(monkeypatch):
         client(h).get_company("12345678")
     assert len(calls) == 1
     h, calls = mock(httpx.ConnectError("boom"), ok({"ok": True}))
-    assert client(h).get_company("24256790") == {"ok": True}
+    assert client(h).get_company("59388517") == {"ok": True}
 
 
 def test_refused_before_any_request(monkeypatch):
@@ -122,7 +122,7 @@ def test_async_client():
             return "async-tok"
 
         async with AsyncDelemin(access_token=token, http_client=httpx.AsyncClient(transport=httpx.MockTransport(h))) as d:
-            r = await d.get_company("24256790")
+            r = await d.get_company("59388517")
         assert r["data"]["name"] == "X" and calls[1].headers["authorization"] == "Bearer async-tok"
 
     asyncio.run(run())
@@ -146,3 +146,15 @@ def test_nothing_public_carries_the_old_name_or_an_em_dash():
         t = p.read_text("utf-8")
         assert not re.search(r"valoer|valør|vlr_|lovable\.app", t, re.I), p
         assert "\u2014" not in t, p
+
+
+def test_an_answer_to_ask_may_take_minutes():
+    assert Delemin("k")._timeout_of("ask") == 300 and Delemin("k", timeout=600)._timeout_of("ask") == 600
+    assert Delemin("k")._timeout_of("get_company") is None  # as long as the client was told to
+    assert client(lambda r: ok({}))._timeout_of("ask") is None  # a client of one's own keeps its own
+
+
+def test_the_version_told_is_the_packages_own():
+    from delemin import __version__
+
+    assert f'version = "{__version__}"' in (pathlib.Path(__file__).parent.parent / "pyproject.toml").read_text("utf-8")

@@ -7,12 +7,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if TYPE_CHECKING:
-    from ._models import AskResponse, CompareCompaniesResponse, EstimateValueResponse, ExplainResponse, FindPropertiesAtAddressResponse, FindSimilarCompaniesResponse, GetAcquirerRankingResponse, GetAnnouncementsResponse, GetAuditFirmResponse, GetBankruptciesResponse, GetBankruptcyStatisticsResponse, GetBuyerSuppliersResponse, GetCalendarResponse, GetCapitalFlowsResponse, GetCompanyAllowancesResponse, GetCompanyAnnouncementsResponse, GetCompanyAuditorResponse, GetCompanyAuthorisationsResponse, GetCompanyBenchmarkResponse, GetCompanyCapTableResponse, GetCompanyClimateResponse, GetCompanyEnergyLabelsResponse, GetCompanyEventsResponse, GetCompanyFoodInspectionsResponse, GetCompanyFundingResponse, GetCompanyIdentifiersResponse, GetCompanyKycResponse, GetCompanyLeiResponse, GetCompanyMergersResponse, GetCompanyMomentumResponse, GetCompanyOwnedPropertiesResponse, GetCompanyOwnershipChangesResponse, GetCompanyPeopleResponse, GetCompanyPropertiesResponse, GetCompanyPublicCustomersResponse, GetCompanyRegisterResponse, GetCompanyResponse, GetCompanyShortPositionsResponse, GetCompanySoilContaminationResponse, GetCompanyTimelineResponse, GetCreditScoreResponse, GetDataDictionaryResponse, GetDataStatusResponse, GetFinancialsResponse, GetInvestorResponse, GetInvestorsResponse, GetMunicipalitiesResponse, GetMyFollowsResponse, GetOwnershipResponse, GetPeerSetResponse, GetPeersResponse, GetPersonBriefResponse, GetPersonClimateResponse, GetPersonGradesResponse, GetPersonKycResponse, GetPersonNetworkResponse, GetPersonPathResponse, GetPersonPrivatePropertiesResponse, GetPersonResponse, GetPrivateOwnerResponse, GetPropertyOverviewResponse, GetPropertyPlanResponse, GetPropertyTradesResponse, GetPublicContractsResponse, GetScreenFacetsResponse, GetSectorBenchmarkResponse, GetSignalFeedResponse, GetTrendingResponse, GetUsageResponse, GetValuationResponse, ListAllowanceRankingResponse, ListAuditFirmClientsResponse, ListAuditFirmsResponse, ListCapitalNeedsResponse, ListIndustryCodesResponse, ListMergersResponse, ListMomentumResponse, ListNewCompaniesResponse, ListOpenTendersResponse, ListOwnerCountriesResponse, ListOwnershipChangesResponse, ListSuccessionCandidatesResponse, ListValuationRoundsResponse, MatchOpenTendersResponse, ScreenCompaniesResponse, ScreenSalariesResponse, SearchCompaniesResponse, SearchCompaniesSemanticResponse, SearchPeopleResponse, SearchPrivateOwnersResponse
+    from ._models import AskResponse, CompareCompaniesResponse, CreateSegmentResponse, CvrapiCompatResponse, EstimateValueResponse, ExplainResponse, FindCompanyByContactResponse, FindPropertiesAtAddressResponse, FindSimilarCompaniesResponse, GetAcquirerRankingResponse, GetAnnouncementsResponse, GetAuditFirmResponse, GetBankruptciesResponse, GetBankruptcyStatisticsResponse, GetBuyerSuppliersResponse, GetCalendarResponse, GetCapitalFlowsResponse, GetCompaniesResponse, GetCompanyAllowancesResponse, GetCompanyAnnouncementsResponse, GetCompanyAuditorResponse, GetCompanyAuthorisationsResponse, GetCompanyBenchmarkResponse, GetCompanyByLeiResponse, GetCompanyCapTableResponse, GetCompanyClimateResponse, GetCompanyContactsResponse, GetCompanyEnergyLabelsResponse, GetCompanyEnvironmentalRegulationResponse, GetCompanyEuLobbyResponse, GetCompanyEventsResponse, GetCompanyFloodRiskResponse, GetCompanyFoodInspectionsResponse, GetCompanyForcedAuctionsResponse, GetCompanyFundingResponse, GetCompanyIdentifiersResponse, GetCompanyInsiderTradesResponse, GetCompanyKycResponse, GetCompanyLeiResponse, GetCompanyMajorHoldingsResponse, GetCompanyMergersResponse, GetCompanyMomentumResponse, GetCompanyOwnedPropertiesResponse, GetCompanyOwnershipChangesResponse, GetCompanyPatentsResponse, GetCompanyPeopleResponse, GetCompanyPropertiesResponse, GetCompanyPublicCustomersResponse, GetCompanyRegisterResponse, GetCompanyResponse, GetCompanyShortPositionsResponse, GetCompanySoilContaminationResponse, GetCompanyTimelineResponse, GetCreditProfileResponse, GetCreditScoreResponse, GetDataDictionaryResponse, GetDataStatusResponse, GetFinancialsResponse, GetInvestorResponse, GetInvestorsResponse, GetListMembersResponse, GetMunicipalitiesResponse, GetMyFollowsResponse, GetMyListsResponse, GetMyNotesResponse, GetOwnershipResponse, GetPeerSetResponse, GetPeersResponse, GetPersonBriefResponse, GetPersonClimateResponse, GetPersonGradesResponse, GetPersonKycResponse, GetPersonNetworkResponse, GetPersonPathResponse, GetPersonPrivatePropertiesResponse, GetPersonResponse, GetPipelineResponse, GetPortfolioResponse, GetPossibleBuyersResponse, GetPrivateOwnerResponse, GetProductionUnitResponse, GetPropertyOverviewResponse, GetPropertyPlanResponse, GetPropertyTradesResponse, GetPublicContractsResponse, GetScreenFacetsResponse, GetSectorBenchmarkResponse, GetSegmentChangesResponse, GetSegmentMembersResponse, GetSignalFeedResponse, GetTrendingResponse, GetUsageResponse, GetValuationResponse, ListAllowanceRankingResponse, ListAuditFirmClientsResponse, ListAuditFirmsResponse, ListCapitalNeedsResponse, ListIndustryCodesResponse, ListMergersResponse, ListMomentumResponse, ListNewCompaniesResponse, ListOpenTendersResponse, ListOwnerCountriesResponse, ListOwnershipChangesResponse, ListPipelinesResponse, ListSegmentsResponse, ListSuccessionCandidatesResponse, ListValuationRoundsResponse, MatchOpenTendersResponse, MovePipelineItemResponse, ScreenCompaniesResponse, ScreenKycResponse, ScreenSalariesResponse, SearchCompaniesResponse, SearchCompaniesSemanticResponse, SearchPeopleResponse, SearchPrivateOwnersResponse, SetPipelineItemResponse
 
 API_VERSION = "1.0.0"
 
 OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask', 'path_params': [], 'query_params': [], 'body': True},
  'compare_companies': {'method': 'GET', 'path': '/compare', 'path_params': [], 'query_params': ['cvrs'], 'body': False},
+ 'create_segment': {'method': 'POST', 'path': '/segments', 'path_params': [], 'query_params': [], 'body': True},
+ 'cvrapi_compat': {'method': 'GET',
+                   'path': '/cvrapi',
+                   'path_params': [],
+                   'query_params': ['search', 'vat', 'name', 'produ', 'phone', 'country', 'format', 'version', 'token'],
+                   'body': False},
  'estimate_value': {'method': 'GET',
                     'path': '/estimate',
                     'path_params': [],
@@ -21,11 +27,18 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                      'ebitda',
                                      'ebit',
                                      'net_profit',
+                                     'growth',
+                                     'equity',
                                      'gross_profit',
                                      'net_debt',
                                      'cvr'],
                     'body': False},
  'explain': {'method': 'GET', 'path': '/explain', 'path_params': [], 'query_params': ['topic'], 'body': False},
+ 'find_company_by_contact': {'method': 'GET',
+                             'path': '/contact-lookup',
+                             'path_params': [],
+                             'query_params': ['q', 'limit'],
+                             'body': False},
  'find_properties_at_address': {'method': 'GET',
                                 'path': '/properties/at-address',
                                 'path_params': [],
@@ -114,6 +127,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                        'path_params': [],
                        'query_params': ['by', 'exclude_holding'],
                        'body': False},
+ 'get_companies': {'method': 'GET',
+                   'path': '/companies/batch',
+                   'path_params': [],
+                   'query_params': ['cvrs'],
+                   'body': False},
  'get_company': {'method': 'GET',
                  'path': '/companies/{cvr}',
                  'path_params': ['cvr'],
@@ -142,8 +160,13 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
  'get_company_benchmark': {'method': 'GET',
                            'path': '/companies/{cvr}/benchmark',
                            'path_params': ['cvr'],
-                           'query_params': ['compare_with'],
+                           'query_params': ['compare_with', 'scope'],
                            'body': False},
+ 'get_company_by_lei': {'method': 'GET',
+                        'path': '/lei/{lei}',
+                        'path_params': ['lei'],
+                        'query_params': [],
+                        'body': False},
  'get_company_cap_table': {'method': 'GET',
                            'path': '/companies/{cvr}/cap-table',
                            'path_params': ['cvr'],
@@ -154,21 +177,46 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                          'path_params': ['cvr'],
                          'query_params': [],
                          'body': False},
+ 'get_company_contacts': {'method': 'GET',
+                          'path': '/companies/{cvr}/contacts',
+                          'path_params': ['cvr'],
+                          'query_params': [],
+                          'body': False},
  'get_company_energy_labels': {'method': 'GET',
                                'path': '/companies/{cvr}/energy-labels',
                                'path_params': ['cvr'],
                                'query_params': ['limit', 'offset'],
                                'body': False},
+ 'get_company_environmental_regulation': {'method': 'GET',
+                                          'path': '/companies/{cvr}/environmental-regulation',
+                                          'path_params': ['cvr'],
+                                          'query_params': [],
+                                          'body': False},
+ 'get_company_eu_lobby': {'method': 'GET',
+                          'path': '/companies/{cvr}/eu-lobby',
+                          'path_params': ['cvr'],
+                          'query_params': [],
+                          'body': False},
  'get_company_events': {'method': 'GET',
                         'path': '/companies/{cvr}/events',
                         'path_params': ['cvr'],
                         'query_params': ['limit', 'offset'],
                         'body': False},
+ 'get_company_flood_risk': {'method': 'GET',
+                            'path': '/companies/{cvr}/flood-risk',
+                            'path_params': ['cvr'],
+                            'query_params': ['limit', 'offset'],
+                            'body': False},
  'get_company_food_inspections': {'method': 'GET',
                                   'path': '/companies/{cvr}/food',
                                   'path_params': ['cvr'],
                                   'query_params': [],
                                   'body': False},
+ 'get_company_forced_auctions': {'method': 'GET',
+                                 'path': '/companies/{cvr}/forced-auctions',
+                                 'path_params': ['cvr'],
+                                 'query_params': [],
+                                 'body': False},
  'get_company_funding': {'method': 'GET',
                          'path': '/companies/{cvr}/funding',
                          'path_params': ['cvr'],
@@ -179,6 +227,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                              'path_params': ['cvr'],
                              'query_params': ['limit', 'offset'],
                              'body': False},
+ 'get_company_insider_trades': {'method': 'GET',
+                                'path': '/companies/{cvr}/insider-trades',
+                                'path_params': ['cvr'],
+                                'query_params': [],
+                                'body': False},
  'get_company_kyc': {'method': 'GET',
                      'path': '/companies/{cvr}/kyc',
                      'path_params': ['cvr'],
@@ -189,6 +242,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                      'path_params': ['cvr'],
                      'query_params': [],
                      'body': False},
+ 'get_company_major_holdings': {'method': 'GET',
+                                'path': '/companies/{cvr}/major-holdings',
+                                'path_params': ['cvr'],
+                                'query_params': [],
+                                'body': False},
  'get_company_mergers': {'method': 'GET',
                          'path': '/companies/{cvr}/mergers',
                          'path_params': ['cvr'],
@@ -209,6 +267,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                    'path_params': ['cvr'],
                                    'query_params': ['include_internal', 'include_partner', 'limit', 'offset'],
                                    'body': False},
+ 'get_company_patents': {'method': 'GET',
+                         'path': '/companies/{cvr}/patents',
+                         'path_params': ['cvr'],
+                         'query_params': ['status', 'year', 'technology', 'q', 'limit', 'offset'],
+                         'body': False},
  'get_company_people': {'method': 'GET',
                         'path': '/companies/{cvr}/people',
                         'path_params': ['cvr'],
@@ -242,8 +305,13 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
  'get_company_timeline': {'method': 'GET',
                           'path': '/companies/{cvr}/timeline',
                           'path_params': ['cvr'],
-                          'query_params': ['type', 'before_date', 'before_id', 'limit'],
+                          'query_params': ['type', 'since', 'until', 'before_date', 'before_id', 'limit'],
                           'body': False},
+ 'get_credit_profile': {'method': 'GET',
+                        'path': '/companies/{cvr}/credit-profile',
+                        'path_params': ['cvr'],
+                        'query_params': [],
+                        'body': False},
  'get_credit_score': {'method': 'GET',
                       'path': '/companies/{cvr}/credit',
                       'path_params': ['cvr'],
@@ -266,16 +334,27 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                    'path_params': [],
                    'query_params': ['months', 'kind', 'sector', 'sort', 'limit', 'offset'],
                    'body': False},
+ 'get_list_members': {'method': 'GET',
+                      'path': '/me/lists/{list_id}',
+                      'path_params': ['list_id'],
+                      'query_params': ['shared_by', 'limit', 'offset'],
+                      'body': False},
  'get_municipalities': {'method': 'GET',
                         'path': '/municipalities',
                         'path_params': [],
-                        'query_params': ['sector', 'vertical'],
+                        'query_params': ['sector', 'vertical', 'municipality'],
                         'body': False},
  'get_my_follows': {'method': 'GET',
                     'path': '/me/follows',
                     'path_params': [],
                     'query_params': ['days', 'person_id'],
                     'body': False},
+ 'get_my_lists': {'method': 'GET', 'path': '/me/lists', 'path_params': [], 'query_params': [], 'body': False},
+ 'get_my_notes': {'method': 'GET',
+                  'path': '/me/notes',
+                  'path_params': [],
+                  'query_params': ['cvr', 'search', 'limit', 'offset'],
+                  'body': False},
  'get_ownership': {'method': 'GET',
                    'path': '/companies/{cvr}/ownership',
                    'path_params': ['cvr'],
@@ -331,11 +410,27 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                    'path_params': ['person_id'],
                                    'query_params': [],
                                    'body': False},
+ 'get_pipeline': {'method': 'GET',
+                  'path': '/pipelines/{pipeline_id}',
+                  'path_params': ['pipeline_id'],
+                  'query_params': [],
+                  'body': False},
+ 'get_portfolio': {'method': 'GET', 'path': '/me/portfolio', 'path_params': [], 'query_params': [], 'body': False},
+ 'get_possible_buyers': {'method': 'GET',
+                         'path': '/companies/{cvr}/possible-buyers',
+                         'path_params': ['cvr'],
+                         'query_params': [],
+                         'body': False},
  'get_private_owner': {'method': 'GET',
                        'path': '/private-owners/{owner_id}',
                        'path_params': ['owner_id'],
                        'query_params': [],
                        'body': False},
+ 'get_production_unit': {'method': 'GET',
+                         'path': '/production-units/{p_number}',
+                         'path_params': ['p_number'],
+                         'query_params': [],
+                         'body': False},
  'get_property_overview': {'method': 'GET',
                            'path': '/properties',
                            'path_params': [],
@@ -370,6 +465,16 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                           'path_params': [],
                           'query_params': ['sector'],
                           'body': False},
+ 'get_segment_changes': {'method': 'GET',
+                         'path': '/segments/changes',
+                         'path_params': [],
+                         'query_params': ['segment_id', 'since', 'limit'],
+                         'body': False},
+ 'get_segment_members': {'method': 'GET',
+                         'path': '/segments/{segment_id}',
+                         'path_params': ['segment_id'],
+                         'query_params': ['since', 'limit', 'offset'],
+                         'body': False},
  'get_signal_feed': {'method': 'GET',
                      'path': '/feed',
                      'path_params': [],
@@ -377,6 +482,7 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                       'from',
                                       'to',
                                       'min_weight',
+                                      'dated_by',
                                       'kinds',
                                       'sectors',
                                       'exclude_models',
@@ -517,6 +623,8 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                              'limit',
                                              'offset'],
                             'body': False},
+ 'list_pipelines': {'method': 'GET', 'path': '/pipelines', 'path_params': [], 'query_params': [], 'body': False},
+ 'list_segments': {'method': 'GET', 'path': '/segments', 'path_params': [], 'query_params': [], 'body': False},
  'list_succession_candidates': {'method': 'GET',
                                 'path': '/succession',
                                 'path_params': [],
@@ -541,6 +649,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                         'path_params': ['cvr'],
                         'query_params': ['cpv', 'min', 'kind', 'region', 'days'],
                         'body': False},
+ 'move_pipeline_item': {'method': 'POST',
+                        'path': '/pipelines/{pipeline_id}/move',
+                        'path_params': ['pipeline_id'],
+                        'query_params': [],
+                        'body': True},
  'sample_hook_events': {'method': 'GET',
                         'path': '/hooks/sample',
                         'path_params': [],
@@ -597,6 +710,7 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                        'rounds_min',
                                        'last_round_months',
                                        'municipalities',
+                                       'region',
                                        'grades',
                                        'gross_profit_min',
                                        'gross_profit_max',
@@ -621,9 +735,12 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                                        'revenue_growth_min',
                                        'revenue_growth_max',
                                        'equity_growth_min',
-                                       'equity_growth_max'],
+                                       'equity_growth_max',
+                                       'growth_3y_min',
+                                       'growth_3y_max'],
                       'body': False},
  'screen_companies_post': {'method': 'POST', 'path': '/screen', 'path_params': [], 'query_params': [], 'body': True},
+ 'screen_kyc': {'method': 'GET', 'path': '/kyc-screen', 'path_params': [], 'query_params': ['cvrs'], 'body': False},
  'screen_salaries': {'method': 'GET',
                      'path': '/salaries',
                      'path_params': [],
@@ -659,6 +776,11 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                            'path_params': [],
                            'query_params': ['q'],
                            'body': False},
+ 'set_pipeline_item': {'method': 'POST',
+                       'path': '/pipelines/{pipeline_id}/update',
+                       'path_params': ['pipeline_id'],
+                       'query_params': [],
+                       'body': True},
  'subscribe_hook': {'method': 'POST', 'path': '/hooks', 'path_params': [], 'query_params': [], 'body': True},
  'test_hook_event': {'method': 'POST',
                      'path': '/hooks/{id}/test',
@@ -679,21 +801,33 @@ class _SyncOperations:
     def _call_op(self, operation: str, params: Dict[str, Any]) -> Any:  # pragma: no cover - the client's
         raise NotImplementedError
 
-    def ask(self, question: str, *, limit: Optional[int] = None, offset: Optional[int] = None, format: Optional[str] = None, confirm: Optional[bool] = None, mode: Optional[str] = None, confirm_id: Optional[str] = None, continue_id: Optional[str] = None, history: Any = None) -> AskResponse:
-        """Ask in Danish – POST /ask."""
-        return self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history})
+    def ask(self, question: str, *, limit: Optional[int] = None, offset: Optional[int] = None, format: Optional[str] = None, confirm: Optional[bool] = None, mode: Optional[str] = None, confirm_id: Optional[str] = None, continue_id: Optional[str] = None, history: Any = None, subject: Any = None) -> AskResponse:
+        """Ask in Danish or English – POST /ask."""
+        return self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history, "subject": subject})
 
     def compare_companies(self, cvrs: str) -> CompareCompaniesResponse:
         """Compare companies – GET /compare."""
         return self._call_op("compare_companies", {"cvrs": cvrs})
 
-    def estimate_value(self, *, sector: Optional[str] = None, revenue: Optional[float] = None, ebitda: Optional[float] = None, ebit: Optional[float] = None, net_profit: Optional[float] = None, gross_profit: Optional[float] = None, net_debt: Optional[float] = None, cvr: Optional[str] = None) -> EstimateValueResponse:
+    def create_segment(self, name: str, filters: Any, *, follow: Optional[bool] = None, shared: Optional[bool] = None) -> CreateSegmentResponse:
+        """Create a segment from screener filters – POST /segments."""
+        return self._call_op("create_segment", {"name": name, "filters": filters, "follow": follow, "shared": shared})
+
+    def cvrapi_compat(self, *, search: Optional[str] = None, vat: Optional[str] = None, name: Optional[str] = None, produ: Optional[str] = None, phone: Optional[str] = None, country: Optional[str] = None, format: Optional[str] = None, version: Optional[str] = None, token: Optional[str] = None) -> CvrapiCompatResponse:
+        """cvrapi.dk-compatible company look-up (2 credits; free keys count it) – GET /cvrapi."""
+        return self._call_op("cvrapi_compat", {"search": search, "vat": vat, "name": name, "produ": produ, "phone": phone, "country": country, "format": format, "version": version, "token": token})
+
+    def estimate_value(self, *, sector: Optional[str] = None, revenue: Optional[float] = None, ebitda: Optional[float] = None, ebit: Optional[float] = None, net_profit: Optional[float] = None, growth: Optional[float] = None, equity: Optional[float] = None, gross_profit: Optional[float] = None, net_debt: Optional[float] = None, cvr: Optional[str] = None) -> EstimateValueResponse:
         """Indicative value range – GET /estimate."""
-        return self._call_op("estimate_value", {"sector": sector, "revenue": revenue, "ebitda": ebitda, "ebit": ebit, "net_profit": net_profit, "gross_profit": gross_profit, "net_debt": net_debt, "cvr": cvr})
+        return self._call_op("estimate_value", {"sector": sector, "revenue": revenue, "ebitda": ebitda, "ebit": ebit, "net_profit": net_profit, "growth": growth, "equity": equity, "gross_profit": gross_profit, "net_debt": net_debt, "cvr": cvr})
 
     def explain(self, topic: str) -> ExplainResponse:
         """delemin's own texts on a topic – GET /explain."""
         return self._call_op("explain", {"topic": topic})
+
+    def find_company_by_contact(self, q: str, *, limit: Optional[int] = None) -> FindCompanyByContactResponse:
+        """Find a company by phone number or e-mail – GET /contact-lookup."""
+        return self._call_op("find_company_by_contact", {"q": q, "limit": limit})
 
     def find_properties_at_address(self, *, address: Optional[str] = None, bfe: Optional[int] = None) -> FindPropertiesAtAddressResponse:
         """Properties at an address – GET /properties/at-address."""
@@ -739,6 +873,10 @@ class _SyncOperations:
         """Capital flows – GET /capital-flows."""
         return self._call_op("get_capital_flows", {"by": by, "exclude_holding": exclude_holding})
 
+    def get_companies(self, cvrs: str) -> GetCompaniesResponse:
+        """Several company profiles in one call – GET /companies/batch."""
+        return self._call_op("get_companies", {"cvrs": cvrs})
+
     def get_company(self, cvr: str) -> GetCompanyResponse:
         """Company profile – GET /companies/{cvr}."""
         return self._call_op("get_company", {"cvr": cvr})
@@ -759,9 +897,13 @@ class _SyncOperations:
         """Authorisations (electrical, plumbing, sewer) – GET /companies/{cvr}/authorisations."""
         return self._call_op("get_company_authorisations", {"cvr": cvr})
 
-    def get_company_benchmark(self, cvr: str, *, compare_with: Optional[str] = None) -> GetCompanyBenchmarkResponse:
+    def get_company_benchmark(self, cvr: str, *, compare_with: Optional[str] = None, scope: Optional[str] = None) -> GetCompanyBenchmarkResponse:
         """Benchmark against the industry – GET /companies/{cvr}/benchmark."""
-        return self._call_op("get_company_benchmark", {"cvr": cvr, "compare_with": compare_with})
+        return self._call_op("get_company_benchmark", {"cvr": cvr, "compare_with": compare_with, "scope": scope})
+
+    def get_company_by_lei(self, lei: str) -> GetCompanyByLeiResponse:
+        """Company by LEI – GET /lei/{lei}."""
+        return self._call_op("get_company_by_lei", {"lei": lei})
 
     def get_company_cap_table(self, cvr: str) -> GetCompanyCapTableResponse:
         """A company's owners by name over time – GET /companies/{cvr}/cap-table."""
@@ -771,17 +913,37 @@ class _SyncOperations:
         """Climate – GET /companies/{cvr}/climate."""
         return self._call_op("get_company_climate", {"cvr": cvr})
 
+    def get_company_contacts(self, cvr: str) -> GetCompanyContactsResponse:
+        """Contacts from the company's own website – GET /companies/{cvr}/contacts."""
+        return self._call_op("get_company_contacts", {"cvr": cvr})
+
     def get_company_energy_labels(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyEnergyLabelsResponse:
         """Energy labels – GET /companies/{cvr}/energy-labels."""
         return self._call_op("get_company_energy_labels", {"cvr": cvr, "limit": limit, "offset": offset})
+
+    def get_company_environmental_regulation(self, cvr: str) -> GetCompanyEnvironmentalRegulationResponse:
+        """Environmental regulation of a company's sites – GET /companies/{cvr}/environmental-regulation."""
+        return self._call_op("get_company_environmental_regulation", {"cvr": cvr})
+
+    def get_company_eu_lobby(self, cvr: str) -> GetCompanyEuLobbyResponse:
+        """EU Transparency Register (lobby register) – GET /companies/{cvr}/eu-lobby."""
+        return self._call_op("get_company_eu_lobby", {"cvr": cvr})
 
     def get_company_events(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyEventsResponse:
         """Company signals – GET /companies/{cvr}/events."""
         return self._call_op("get_company_events", {"cvr": cvr, "limit": limit, "offset": offset})
 
+    def get_company_flood_risk(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyFloodRiskResponse:
+        """Flooding and erosion areas – GET /companies/{cvr}/flood-risk."""
+        return self._call_op("get_company_flood_risk", {"cvr": cvr, "limit": limit, "offset": offset})
+
     def get_company_food_inspections(self, cvr: str) -> GetCompanyFoodInspectionsResponse:
         """Food control (smiley) – GET /companies/{cvr}/food."""
         return self._call_op("get_company_food_inspections", {"cvr": cvr})
+
+    def get_company_forced_auctions(self, cvr: str) -> GetCompanyForcedAuctionsResponse:
+        """Forced auctions of a company's property – GET /companies/{cvr}/forced-auctions."""
+        return self._call_op("get_company_forced_auctions", {"cvr": cvr})
 
     def get_company_funding(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyFundingResponse:
         """Grants received – GET /companies/{cvr}/funding."""
@@ -791,6 +953,10 @@ class _SyncOperations:
         """ISIN, BIC and Peppol – GET /companies/{cvr}/identifiers."""
         return self._call_op("get_company_identifiers", {"cvr": cvr, "limit": limit, "offset": offset})
 
+    def get_company_insider_trades(self, cvr: str) -> GetCompanyInsiderTradesResponse:
+        """Managers' transactions in a company's shares – GET /companies/{cvr}/insider-trades."""
+        return self._call_op("get_company_insider_trades", {"cvr": cvr})
+
     def get_company_kyc(self, cvr: str) -> GetCompanyKycResponse:
         """KYC check – GET /companies/{cvr}/kyc."""
         return self._call_op("get_company_kyc", {"cvr": cvr})
@@ -798,6 +964,10 @@ class _SyncOperations:
     def get_company_lei(self, cvr: str) -> GetCompanyLeiResponse:
         """LEI – GET /companies/{cvr}/lei."""
         return self._call_op("get_company_lei", {"cvr": cvr})
+
+    def get_company_major_holdings(self, cvr: str) -> GetCompanyMajorHoldingsResponse:
+        """Major shareholder announcements of a company – GET /companies/{cvr}/major-holdings."""
+        return self._call_op("get_company_major_holdings", {"cvr": cvr})
 
     def get_company_mergers(self, cvr: str) -> GetCompanyMergersResponse:
         """Merger cases at the Danish Competition and Consumer Authority – GET /companies/{cvr}/mergers."""
@@ -814,6 +984,10 @@ class _SyncOperations:
     def get_company_ownership_changes(self, cvr: str, *, include_internal: Optional[bool] = None, include_partner: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyOwnershipChangesResponse:
         """A company's acquisitions and sales – GET /companies/{cvr}/ownership-changes."""
         return self._call_op("get_company_ownership_changes", {"cvr": cvr, "include_internal": include_internal, "include_partner": include_partner, "limit": limit, "offset": offset})
+
+    def get_company_patents(self, cvr: str, *, status: Optional[str] = None, year: Optional[int] = None, technology: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyPatentsResponse:
+        """Patents (EPO) – GET /companies/{cvr}/patents."""
+        return self._call_op("get_company_patents", {"cvr": cvr, "status": status, "year": year, "technology": technology, "q": q, "limit": limit, "offset": offset})
 
     def get_company_people(self, cvr: str, *, as_of: Optional[str] = None) -> GetCompanyPeopleResponse:
         """Owners and management – GET /companies/{cvr}/people."""
@@ -839,9 +1013,13 @@ class _SyncOperations:
         """Soil contamination (V1/V2) – GET /companies/{cvr}/soil-contamination."""
         return self._call_op("get_company_soil_contamination", {"cvr": cvr, "limit": limit, "offset": offset})
 
-    def get_company_timeline(self, cvr: str, *, type: Optional[str] = None, before_date: Optional[str] = None, before_id: Optional[str] = None, limit: Optional[int] = None) -> GetCompanyTimelineResponse:
+    def get_company_timeline(self, cvr: str, *, type: Optional[str] = None, since: Optional[str] = None, until: Optional[str] = None, before_date: Optional[str] = None, before_id: Optional[str] = None, limit: Optional[int] = None) -> GetCompanyTimelineResponse:
         """Company timeline – GET /companies/{cvr}/timeline."""
-        return self._call_op("get_company_timeline", {"cvr": cvr, "type": type, "before_date": before_date, "before_id": before_id, "limit": limit})
+        return self._call_op("get_company_timeline", {"cvr": cvr, "type": type, "since": since, "until": until, "before_date": before_date, "before_id": before_id, "limit": limit})
+
+    def get_credit_profile(self, cvr: str) -> GetCreditProfileResponse:
+        """Credit profile – GET /companies/{cvr}/credit-profile."""
+        return self._call_op("get_credit_profile", {"cvr": cvr})
 
     def get_credit_score(self, cvr: str) -> GetCreditScoreResponse:
         """Financial strength – GET /companies/{cvr}/credit."""
@@ -867,13 +1045,25 @@ class _SyncOperations:
         """Most active investors – GET /investors."""
         return self._call_op("get_investors", {"months": months, "kind": kind, "sector": sector, "sort": sort, "limit": limit, "offset": offset})
 
-    def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None) -> GetMunicipalitiesResponse:
+    def get_list_members(self, list_id: str, *, shared_by: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetListMembersResponse:
+        """A list's companies – GET /me/lists/{list_id}."""
+        return self._call_op("get_list_members", {"list_id": list_id, "shared_by": shared_by, "limit": limit, "offset": offset})
+
+    def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None) -> GetMunicipalitiesResponse:
         """Companies by municipality – GET /municipalities."""
-        return self._call_op("get_municipalities", {"sector": sector, "vertical": vertical})
+        return self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality})
 
     def get_my_follows(self, *, days: Optional[int] = None, person_id: Optional[str] = None) -> GetMyFollowsResponse:
         """Your follows – GET /me/follows."""
         return self._call_op("get_my_follows", {"days": days, "person_id": person_id})
+
+    def get_my_lists(self) -> GetMyListsResponse:
+        """Your lists – GET /me/lists."""
+        return self._call_op("get_my_lists", {})
+
+    def get_my_notes(self, *, cvr: Optional[str] = None, search: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetMyNotesResponse:
+        """Your notes – GET /me/notes."""
+        return self._call_op("get_my_notes", {"cvr": cvr, "search": search, "limit": limit, "offset": offset})
 
     def get_ownership(self, cvr: str, *, person_id: Optional[int] = None, depth: Optional[int] = None, include_former: Optional[bool] = None, as_of: Optional[str] = None) -> GetOwnershipResponse:
         """Ownership chain – GET /companies/{cvr}/ownership."""
@@ -919,9 +1109,25 @@ class _SyncOperations:
         """Person: private properties – GET /people/{person_id}/properties."""
         return self._call_op("get_person_private_properties", {"person_id": person_id})
 
+    def get_pipeline(self, pipeline_id: str) -> GetPipelineResponse:
+        """A pipeline's cards and time per stage – GET /pipelines/{pipeline_id}."""
+        return self._call_op("get_pipeline", {"pipeline_id": pipeline_id})
+
+    def get_portfolio(self) -> GetPortfolioResponse:
+        """Your portfolio – GET /me/portfolio."""
+        return self._call_op("get_portfolio", {})
+
+    def get_possible_buyers(self, cvr: str) -> GetPossibleBuyersResponse:
+        """Possible buyers and investors of a company – GET /companies/{cvr}/possible-buyers."""
+        return self._call_op("get_possible_buyers", {"cvr": cvr})
+
     def get_private_owner(self, owner_id: str) -> GetPrivateOwnerResponse:
         """Private owner: properties – GET /private-owners/{owner_id}."""
         return self._call_op("get_private_owner", {"owner_id": owner_id})
+
+    def get_production_unit(self, p_number: str) -> GetProductionUnitResponse:
+        """Production unit by P-number – GET /production-units/{p_number}."""
+        return self._call_op("get_production_unit", {"p_number": p_number})
 
     def get_property_overview(self, *, municipality: Optional[int] = None, sector: Optional[str] = None, use: Optional[str] = None, built_from: Optional[int] = None, built_to: Optional[int] = None, value_min: Optional[int] = None, value_max: Optional[int] = None, size: Optional[str] = None, limit: Optional[int] = None) -> GetPropertyOverviewResponse:
         """Properties across companies – GET /properties."""
@@ -947,9 +1153,17 @@ class _SyncOperations:
         """Sector benchmark – GET /sector-benchmark."""
         return self._call_op("get_sector_benchmark", {"sector": sector})
 
-    def get_signal_feed(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None, min_weight: Optional[int] = None, kinds: Optional[str] = None, sectors: Optional[str] = None, exclude_models: Optional[str] = None, municipalities: Optional[str] = None, postcodes: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSignalFeedResponse:
+    def get_segment_changes(self, *, segment_id: Optional[str] = None, since: Optional[str] = None, limit: Optional[int] = None) -> GetSegmentChangesResponse:
+        """Your segments' entries and exits – GET /segments/changes."""
+        return self._call_op("get_segment_changes", {"segment_id": segment_id, "since": since, "limit": limit})
+
+    def get_segment_members(self, segment_id: str, *, since: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSegmentMembersResponse:
+        """A segment's companies and changes – GET /segments/{segment_id}."""
+        return self._call_op("get_segment_members", {"segment_id": segment_id, "since": since, "limit": limit, "offset": offset})
+
+    def get_signal_feed(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None, min_weight: Optional[int] = None, dated_by: Optional[str] = None, kinds: Optional[str] = None, sectors: Optional[str] = None, exclude_models: Optional[str] = None, municipalities: Optional[str] = None, postcodes: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSignalFeedResponse:
         """Signal feed – GET /feed."""
-        return self._call_op("get_signal_feed", {"days": days, "from": from_, "to": to, "min_weight": min_weight, "kinds": kinds, "sectors": sectors, "exclude_models": exclude_models, "municipalities": municipalities, "postcodes": postcodes, "limit": limit, "offset": offset})
+        return self._call_op("get_signal_feed", {"days": days, "from": from_, "to": to, "min_weight": min_weight, "dated_by": dated_by, "kinds": kinds, "sectors": sectors, "exclude_models": exclude_models, "municipalities": municipalities, "postcodes": postcodes, "limit": limit, "offset": offset})
 
     def get_trending(self, *, scope: Optional[str] = None, limit: Optional[int] = None) -> GetTrendingResponse:
         """Most followed right now – GET /trending."""
@@ -1011,6 +1225,14 @@ class _SyncOperations:
         """Acquisitions and stakes bought – GET /ownership-changes."""
         return self._call_op("list_ownership_changes", {"period": period, "year": year, "stake": stake, "movement": movement, "buyer_type": buyer_type, "sector": sector, "vertical": vertical, "region": region, "municipality": municipality, "size": size, "cvr": cvr, "include_internal": include_internal, "include_partner": include_partner, "order": order, "limit": limit, "offset": offset})
 
+    def list_pipelines(self) -> ListPipelinesResponse:
+        """Your pipelines – GET /pipelines."""
+        return self._call_op("list_pipelines", {})
+
+    def list_segments(self) -> ListSegmentsResponse:
+        """Your segments – GET /segments."""
+        return self._call_op("list_segments", {})
+
     def list_succession_candidates(self, *, sector: Optional[str] = None, municipality: Optional[int] = None, size: Optional[str] = None, min_points: Optional[int] = None, require: Optional[str] = None, include_group: Optional[bool] = None, sort: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> ListSuccessionCandidatesResponse:
         """Succession and exit candidates – GET /succession."""
         return self._call_op("list_succession_candidates", {"sector": sector, "municipality": municipality, "size": size, "min_points": min_points, "require": require, "include_group": include_group, "sort": sort, "limit": limit, "offset": offset})
@@ -1027,17 +1249,25 @@ class _SyncOperations:
         """Udbudsradar: open tenders for a company – GET /companies/{cvr}/open-tenders."""
         return self._call_op("match_open_tenders", {"cvr": cvr, "cpv": cpv, "min": min, "kind": kind, "region": region, "days": days})
 
+    def move_pipeline_item(self, pipeline_id: str, *, item_id: Optional[str] = None, cvr: Optional[int] = None, stage_id: Optional[str] = None, stage: Optional[str] = None) -> MovePipelineItemResponse:
+        """Move a card to another stage – POST /pipelines/{pipeline_id}/move."""
+        return self._call_op("move_pipeline_item", {"pipeline_id": pipeline_id, "item_id": item_id, "cvr": cvr, "stage_id": stage_id, "stage": stage})
+
     def sample_hook_events(self, *, event: Optional[str] = None) -> Any:
         """Sample events in the delivered shape – GET /hooks/sample."""
         return self._call_op("sample_hook_events", {"event": event})
 
-    def screen_companies(self, *, sectors: Optional[str] = None, verticals: Optional[str] = None, vertical_codes: Optional[str] = None, models: Optional[str] = None, exclude_models: Optional[str] = None, classes: Optional[str] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[str] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[str] = None, grades: Optional[str] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None) -> ScreenCompaniesResponse:
+    def screen_companies(self, *, sectors: Optional[str] = None, verticals: Optional[str] = None, vertical_codes: Optional[str] = None, models: Optional[str] = None, exclude_models: Optional[str] = None, classes: Optional[str] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[str] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[str] = None, region: Optional[str] = None, grades: Optional[str] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None, growth_3y_min: Optional[float] = None, growth_3y_max: Optional[float] = None) -> ScreenCompaniesResponse:
         """Screen companies – GET /screen."""
-        return self._call_op("screen_companies", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max})
+        return self._call_op("screen_companies", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "region": region, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max, "growth_3y_min": growth_3y_min, "growth_3y_max": growth_3y_max})
 
-    def screen_companies_post(self, *, sectors: Optional[List[str]] = None, verticals: Optional[List[str]] = None, vertical_codes: Optional[List[str]] = None, models: Optional[List[str]] = None, exclude_models: Optional[List[str]] = None, classes: Optional[List[str]] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[List[str]] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[List[str]] = None, grades: Optional[List[str]] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None) -> ScreenCompaniesResponse:
+    def screen_companies_post(self, *, sectors: Optional[List[str]] = None, verticals: Optional[List[str]] = None, vertical_codes: Optional[List[str]] = None, models: Optional[List[str]] = None, exclude_models: Optional[List[str]] = None, classes: Optional[List[str]] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[List[str]] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[List[str]] = None, region: Optional[str] = None, grades: Optional[List[str]] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None, growth_3y_min: Optional[float] = None, growth_3y_max: Optional[float] = None) -> ScreenCompaniesResponse:
         """Screen companies (JSON body) – POST /screen."""
-        return self._call_op("screen_companies_post", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max})
+        return self._call_op("screen_companies_post", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "region": region, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max, "growth_3y_min": growth_3y_min, "growth_3y_max": growth_3y_max})
+
+    def screen_kyc(self, cvrs: str) -> ScreenKycResponse:
+        """KYC screening of a list of companies – GET /kyc-screen."""
+        return self._call_op("screen_kyc", {"cvrs": cvrs})
 
     def screen_salaries(self, *, view: Optional[str] = None, municipality: Optional[str] = None, industry: Optional[str] = None, sector: Optional[str] = None, employees_min: Optional[int] = None, salary_min: Optional[int] = None, query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> ScreenSalariesResponse:
         """Salary per employee (Lønscreener) – GET /salaries."""
@@ -1059,6 +1289,10 @@ class _SyncOperations:
         """Search private property owners by name – GET /private-owners."""
         return self._call_op("search_private_owners", {"q": q})
 
+    def set_pipeline_item(self, pipeline_id: str, *, item_id: Optional[str] = None, cvr: Optional[int] = None, next_step: Optional[str] = None, due_on: Optional[str] = None, value_dkk: Optional[int] = None, probability: Optional[int] = None, clear: Optional[List[str]] = None) -> SetPipelineItemResponse:
+        """Set a card's next step, due date, value or probability – POST /pipelines/{pipeline_id}/update."""
+        return self._call_op("set_pipeline_item", {"pipeline_id": pipeline_id, "item_id": item_id, "cvr": cvr, "next_step": next_step, "due_on": due_on, "value_dkk": value_dkk, "probability": probability, "clear": clear})
+
     def subscribe_hook(self, target_url: str, *, event: Optional[str] = None) -> Any:
         """Subscribe a URL to company events (REST hooks, e.g. Zapier) – POST /hooks."""
         return self._call_op("subscribe_hook", {"target_url": target_url, "event": event})
@@ -1076,21 +1310,33 @@ class _AsyncOperations:
     async def _call_op(self, operation: str, params: Dict[str, Any]) -> Any:  # pragma: no cover - the client's
         raise NotImplementedError
 
-    async def ask(self, question: str, *, limit: Optional[int] = None, offset: Optional[int] = None, format: Optional[str] = None, confirm: Optional[bool] = None, mode: Optional[str] = None, confirm_id: Optional[str] = None, continue_id: Optional[str] = None, history: Any = None) -> AskResponse:
-        """Ask in Danish – POST /ask."""
-        return await self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history})
+    async def ask(self, question: str, *, limit: Optional[int] = None, offset: Optional[int] = None, format: Optional[str] = None, confirm: Optional[bool] = None, mode: Optional[str] = None, confirm_id: Optional[str] = None, continue_id: Optional[str] = None, history: Any = None, subject: Any = None) -> AskResponse:
+        """Ask in Danish or English – POST /ask."""
+        return await self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history, "subject": subject})
 
     async def compare_companies(self, cvrs: str) -> CompareCompaniesResponse:
         """Compare companies – GET /compare."""
         return await self._call_op("compare_companies", {"cvrs": cvrs})
 
-    async def estimate_value(self, *, sector: Optional[str] = None, revenue: Optional[float] = None, ebitda: Optional[float] = None, ebit: Optional[float] = None, net_profit: Optional[float] = None, gross_profit: Optional[float] = None, net_debt: Optional[float] = None, cvr: Optional[str] = None) -> EstimateValueResponse:
+    async def create_segment(self, name: str, filters: Any, *, follow: Optional[bool] = None, shared: Optional[bool] = None) -> CreateSegmentResponse:
+        """Create a segment from screener filters – POST /segments."""
+        return await self._call_op("create_segment", {"name": name, "filters": filters, "follow": follow, "shared": shared})
+
+    async def cvrapi_compat(self, *, search: Optional[str] = None, vat: Optional[str] = None, name: Optional[str] = None, produ: Optional[str] = None, phone: Optional[str] = None, country: Optional[str] = None, format: Optional[str] = None, version: Optional[str] = None, token: Optional[str] = None) -> CvrapiCompatResponse:
+        """cvrapi.dk-compatible company look-up (2 credits; free keys count it) – GET /cvrapi."""
+        return await self._call_op("cvrapi_compat", {"search": search, "vat": vat, "name": name, "produ": produ, "phone": phone, "country": country, "format": format, "version": version, "token": token})
+
+    async def estimate_value(self, *, sector: Optional[str] = None, revenue: Optional[float] = None, ebitda: Optional[float] = None, ebit: Optional[float] = None, net_profit: Optional[float] = None, growth: Optional[float] = None, equity: Optional[float] = None, gross_profit: Optional[float] = None, net_debt: Optional[float] = None, cvr: Optional[str] = None) -> EstimateValueResponse:
         """Indicative value range – GET /estimate."""
-        return await self._call_op("estimate_value", {"sector": sector, "revenue": revenue, "ebitda": ebitda, "ebit": ebit, "net_profit": net_profit, "gross_profit": gross_profit, "net_debt": net_debt, "cvr": cvr})
+        return await self._call_op("estimate_value", {"sector": sector, "revenue": revenue, "ebitda": ebitda, "ebit": ebit, "net_profit": net_profit, "growth": growth, "equity": equity, "gross_profit": gross_profit, "net_debt": net_debt, "cvr": cvr})
 
     async def explain(self, topic: str) -> ExplainResponse:
         """delemin's own texts on a topic – GET /explain."""
         return await self._call_op("explain", {"topic": topic})
+
+    async def find_company_by_contact(self, q: str, *, limit: Optional[int] = None) -> FindCompanyByContactResponse:
+        """Find a company by phone number or e-mail – GET /contact-lookup."""
+        return await self._call_op("find_company_by_contact", {"q": q, "limit": limit})
 
     async def find_properties_at_address(self, *, address: Optional[str] = None, bfe: Optional[int] = None) -> FindPropertiesAtAddressResponse:
         """Properties at an address – GET /properties/at-address."""
@@ -1136,6 +1382,10 @@ class _AsyncOperations:
         """Capital flows – GET /capital-flows."""
         return await self._call_op("get_capital_flows", {"by": by, "exclude_holding": exclude_holding})
 
+    async def get_companies(self, cvrs: str) -> GetCompaniesResponse:
+        """Several company profiles in one call – GET /companies/batch."""
+        return await self._call_op("get_companies", {"cvrs": cvrs})
+
     async def get_company(self, cvr: str) -> GetCompanyResponse:
         """Company profile – GET /companies/{cvr}."""
         return await self._call_op("get_company", {"cvr": cvr})
@@ -1156,9 +1406,13 @@ class _AsyncOperations:
         """Authorisations (electrical, plumbing, sewer) – GET /companies/{cvr}/authorisations."""
         return await self._call_op("get_company_authorisations", {"cvr": cvr})
 
-    async def get_company_benchmark(self, cvr: str, *, compare_with: Optional[str] = None) -> GetCompanyBenchmarkResponse:
+    async def get_company_benchmark(self, cvr: str, *, compare_with: Optional[str] = None, scope: Optional[str] = None) -> GetCompanyBenchmarkResponse:
         """Benchmark against the industry – GET /companies/{cvr}/benchmark."""
-        return await self._call_op("get_company_benchmark", {"cvr": cvr, "compare_with": compare_with})
+        return await self._call_op("get_company_benchmark", {"cvr": cvr, "compare_with": compare_with, "scope": scope})
+
+    async def get_company_by_lei(self, lei: str) -> GetCompanyByLeiResponse:
+        """Company by LEI – GET /lei/{lei}."""
+        return await self._call_op("get_company_by_lei", {"lei": lei})
 
     async def get_company_cap_table(self, cvr: str) -> GetCompanyCapTableResponse:
         """A company's owners by name over time – GET /companies/{cvr}/cap-table."""
@@ -1168,17 +1422,37 @@ class _AsyncOperations:
         """Climate – GET /companies/{cvr}/climate."""
         return await self._call_op("get_company_climate", {"cvr": cvr})
 
+    async def get_company_contacts(self, cvr: str) -> GetCompanyContactsResponse:
+        """Contacts from the company's own website – GET /companies/{cvr}/contacts."""
+        return await self._call_op("get_company_contacts", {"cvr": cvr})
+
     async def get_company_energy_labels(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyEnergyLabelsResponse:
         """Energy labels – GET /companies/{cvr}/energy-labels."""
         return await self._call_op("get_company_energy_labels", {"cvr": cvr, "limit": limit, "offset": offset})
+
+    async def get_company_environmental_regulation(self, cvr: str) -> GetCompanyEnvironmentalRegulationResponse:
+        """Environmental regulation of a company's sites – GET /companies/{cvr}/environmental-regulation."""
+        return await self._call_op("get_company_environmental_regulation", {"cvr": cvr})
+
+    async def get_company_eu_lobby(self, cvr: str) -> GetCompanyEuLobbyResponse:
+        """EU Transparency Register (lobby register) – GET /companies/{cvr}/eu-lobby."""
+        return await self._call_op("get_company_eu_lobby", {"cvr": cvr})
 
     async def get_company_events(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyEventsResponse:
         """Company signals – GET /companies/{cvr}/events."""
         return await self._call_op("get_company_events", {"cvr": cvr, "limit": limit, "offset": offset})
 
+    async def get_company_flood_risk(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyFloodRiskResponse:
+        """Flooding and erosion areas – GET /companies/{cvr}/flood-risk."""
+        return await self._call_op("get_company_flood_risk", {"cvr": cvr, "limit": limit, "offset": offset})
+
     async def get_company_food_inspections(self, cvr: str) -> GetCompanyFoodInspectionsResponse:
         """Food control (smiley) – GET /companies/{cvr}/food."""
         return await self._call_op("get_company_food_inspections", {"cvr": cvr})
+
+    async def get_company_forced_auctions(self, cvr: str) -> GetCompanyForcedAuctionsResponse:
+        """Forced auctions of a company's property – GET /companies/{cvr}/forced-auctions."""
+        return await self._call_op("get_company_forced_auctions", {"cvr": cvr})
 
     async def get_company_funding(self, cvr: str, *, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyFundingResponse:
         """Grants received – GET /companies/{cvr}/funding."""
@@ -1188,6 +1462,10 @@ class _AsyncOperations:
         """ISIN, BIC and Peppol – GET /companies/{cvr}/identifiers."""
         return await self._call_op("get_company_identifiers", {"cvr": cvr, "limit": limit, "offset": offset})
 
+    async def get_company_insider_trades(self, cvr: str) -> GetCompanyInsiderTradesResponse:
+        """Managers' transactions in a company's shares – GET /companies/{cvr}/insider-trades."""
+        return await self._call_op("get_company_insider_trades", {"cvr": cvr})
+
     async def get_company_kyc(self, cvr: str) -> GetCompanyKycResponse:
         """KYC check – GET /companies/{cvr}/kyc."""
         return await self._call_op("get_company_kyc", {"cvr": cvr})
@@ -1195,6 +1473,10 @@ class _AsyncOperations:
     async def get_company_lei(self, cvr: str) -> GetCompanyLeiResponse:
         """LEI – GET /companies/{cvr}/lei."""
         return await self._call_op("get_company_lei", {"cvr": cvr})
+
+    async def get_company_major_holdings(self, cvr: str) -> GetCompanyMajorHoldingsResponse:
+        """Major shareholder announcements of a company – GET /companies/{cvr}/major-holdings."""
+        return await self._call_op("get_company_major_holdings", {"cvr": cvr})
 
     async def get_company_mergers(self, cvr: str) -> GetCompanyMergersResponse:
         """Merger cases at the Danish Competition and Consumer Authority – GET /companies/{cvr}/mergers."""
@@ -1211,6 +1493,10 @@ class _AsyncOperations:
     async def get_company_ownership_changes(self, cvr: str, *, include_internal: Optional[bool] = None, include_partner: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyOwnershipChangesResponse:
         """A company's acquisitions and sales – GET /companies/{cvr}/ownership-changes."""
         return await self._call_op("get_company_ownership_changes", {"cvr": cvr, "include_internal": include_internal, "include_partner": include_partner, "limit": limit, "offset": offset})
+
+    async def get_company_patents(self, cvr: str, *, status: Optional[str] = None, year: Optional[int] = None, technology: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetCompanyPatentsResponse:
+        """Patents (EPO) – GET /companies/{cvr}/patents."""
+        return await self._call_op("get_company_patents", {"cvr": cvr, "status": status, "year": year, "technology": technology, "q": q, "limit": limit, "offset": offset})
 
     async def get_company_people(self, cvr: str, *, as_of: Optional[str] = None) -> GetCompanyPeopleResponse:
         """Owners and management – GET /companies/{cvr}/people."""
@@ -1236,9 +1522,13 @@ class _AsyncOperations:
         """Soil contamination (V1/V2) – GET /companies/{cvr}/soil-contamination."""
         return await self._call_op("get_company_soil_contamination", {"cvr": cvr, "limit": limit, "offset": offset})
 
-    async def get_company_timeline(self, cvr: str, *, type: Optional[str] = None, before_date: Optional[str] = None, before_id: Optional[str] = None, limit: Optional[int] = None) -> GetCompanyTimelineResponse:
+    async def get_company_timeline(self, cvr: str, *, type: Optional[str] = None, since: Optional[str] = None, until: Optional[str] = None, before_date: Optional[str] = None, before_id: Optional[str] = None, limit: Optional[int] = None) -> GetCompanyTimelineResponse:
         """Company timeline – GET /companies/{cvr}/timeline."""
-        return await self._call_op("get_company_timeline", {"cvr": cvr, "type": type, "before_date": before_date, "before_id": before_id, "limit": limit})
+        return await self._call_op("get_company_timeline", {"cvr": cvr, "type": type, "since": since, "until": until, "before_date": before_date, "before_id": before_id, "limit": limit})
+
+    async def get_credit_profile(self, cvr: str) -> GetCreditProfileResponse:
+        """Credit profile – GET /companies/{cvr}/credit-profile."""
+        return await self._call_op("get_credit_profile", {"cvr": cvr})
 
     async def get_credit_score(self, cvr: str) -> GetCreditScoreResponse:
         """Financial strength – GET /companies/{cvr}/credit."""
@@ -1264,13 +1554,25 @@ class _AsyncOperations:
         """Most active investors – GET /investors."""
         return await self._call_op("get_investors", {"months": months, "kind": kind, "sector": sector, "sort": sort, "limit": limit, "offset": offset})
 
-    async def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None) -> GetMunicipalitiesResponse:
+    async def get_list_members(self, list_id: str, *, shared_by: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetListMembersResponse:
+        """A list's companies – GET /me/lists/{list_id}."""
+        return await self._call_op("get_list_members", {"list_id": list_id, "shared_by": shared_by, "limit": limit, "offset": offset})
+
+    async def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None) -> GetMunicipalitiesResponse:
         """Companies by municipality – GET /municipalities."""
-        return await self._call_op("get_municipalities", {"sector": sector, "vertical": vertical})
+        return await self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality})
 
     async def get_my_follows(self, *, days: Optional[int] = None, person_id: Optional[str] = None) -> GetMyFollowsResponse:
         """Your follows – GET /me/follows."""
         return await self._call_op("get_my_follows", {"days": days, "person_id": person_id})
+
+    async def get_my_lists(self) -> GetMyListsResponse:
+        """Your lists – GET /me/lists."""
+        return await self._call_op("get_my_lists", {})
+
+    async def get_my_notes(self, *, cvr: Optional[str] = None, search: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetMyNotesResponse:
+        """Your notes – GET /me/notes."""
+        return await self._call_op("get_my_notes", {"cvr": cvr, "search": search, "limit": limit, "offset": offset})
 
     async def get_ownership(self, cvr: str, *, person_id: Optional[int] = None, depth: Optional[int] = None, include_former: Optional[bool] = None, as_of: Optional[str] = None) -> GetOwnershipResponse:
         """Ownership chain – GET /companies/{cvr}/ownership."""
@@ -1316,9 +1618,25 @@ class _AsyncOperations:
         """Person: private properties – GET /people/{person_id}/properties."""
         return await self._call_op("get_person_private_properties", {"person_id": person_id})
 
+    async def get_pipeline(self, pipeline_id: str) -> GetPipelineResponse:
+        """A pipeline's cards and time per stage – GET /pipelines/{pipeline_id}."""
+        return await self._call_op("get_pipeline", {"pipeline_id": pipeline_id})
+
+    async def get_portfolio(self) -> GetPortfolioResponse:
+        """Your portfolio – GET /me/portfolio."""
+        return await self._call_op("get_portfolio", {})
+
+    async def get_possible_buyers(self, cvr: str) -> GetPossibleBuyersResponse:
+        """Possible buyers and investors of a company – GET /companies/{cvr}/possible-buyers."""
+        return await self._call_op("get_possible_buyers", {"cvr": cvr})
+
     async def get_private_owner(self, owner_id: str) -> GetPrivateOwnerResponse:
         """Private owner: properties – GET /private-owners/{owner_id}."""
         return await self._call_op("get_private_owner", {"owner_id": owner_id})
+
+    async def get_production_unit(self, p_number: str) -> GetProductionUnitResponse:
+        """Production unit by P-number – GET /production-units/{p_number}."""
+        return await self._call_op("get_production_unit", {"p_number": p_number})
 
     async def get_property_overview(self, *, municipality: Optional[int] = None, sector: Optional[str] = None, use: Optional[str] = None, built_from: Optional[int] = None, built_to: Optional[int] = None, value_min: Optional[int] = None, value_max: Optional[int] = None, size: Optional[str] = None, limit: Optional[int] = None) -> GetPropertyOverviewResponse:
         """Properties across companies – GET /properties."""
@@ -1344,9 +1662,17 @@ class _AsyncOperations:
         """Sector benchmark – GET /sector-benchmark."""
         return await self._call_op("get_sector_benchmark", {"sector": sector})
 
-    async def get_signal_feed(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None, min_weight: Optional[int] = None, kinds: Optional[str] = None, sectors: Optional[str] = None, exclude_models: Optional[str] = None, municipalities: Optional[str] = None, postcodes: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSignalFeedResponse:
+    async def get_segment_changes(self, *, segment_id: Optional[str] = None, since: Optional[str] = None, limit: Optional[int] = None) -> GetSegmentChangesResponse:
+        """Your segments' entries and exits – GET /segments/changes."""
+        return await self._call_op("get_segment_changes", {"segment_id": segment_id, "since": since, "limit": limit})
+
+    async def get_segment_members(self, segment_id: str, *, since: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSegmentMembersResponse:
+        """A segment's companies and changes – GET /segments/{segment_id}."""
+        return await self._call_op("get_segment_members", {"segment_id": segment_id, "since": since, "limit": limit, "offset": offset})
+
+    async def get_signal_feed(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None, min_weight: Optional[int] = None, dated_by: Optional[str] = None, kinds: Optional[str] = None, sectors: Optional[str] = None, exclude_models: Optional[str] = None, municipalities: Optional[str] = None, postcodes: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> GetSignalFeedResponse:
         """Signal feed – GET /feed."""
-        return await self._call_op("get_signal_feed", {"days": days, "from": from_, "to": to, "min_weight": min_weight, "kinds": kinds, "sectors": sectors, "exclude_models": exclude_models, "municipalities": municipalities, "postcodes": postcodes, "limit": limit, "offset": offset})
+        return await self._call_op("get_signal_feed", {"days": days, "from": from_, "to": to, "min_weight": min_weight, "dated_by": dated_by, "kinds": kinds, "sectors": sectors, "exclude_models": exclude_models, "municipalities": municipalities, "postcodes": postcodes, "limit": limit, "offset": offset})
 
     async def get_trending(self, *, scope: Optional[str] = None, limit: Optional[int] = None) -> GetTrendingResponse:
         """Most followed right now – GET /trending."""
@@ -1408,6 +1734,14 @@ class _AsyncOperations:
         """Acquisitions and stakes bought – GET /ownership-changes."""
         return await self._call_op("list_ownership_changes", {"period": period, "year": year, "stake": stake, "movement": movement, "buyer_type": buyer_type, "sector": sector, "vertical": vertical, "region": region, "municipality": municipality, "size": size, "cvr": cvr, "include_internal": include_internal, "include_partner": include_partner, "order": order, "limit": limit, "offset": offset})
 
+    async def list_pipelines(self) -> ListPipelinesResponse:
+        """Your pipelines – GET /pipelines."""
+        return await self._call_op("list_pipelines", {})
+
+    async def list_segments(self) -> ListSegmentsResponse:
+        """Your segments – GET /segments."""
+        return await self._call_op("list_segments", {})
+
     async def list_succession_candidates(self, *, sector: Optional[str] = None, municipality: Optional[int] = None, size: Optional[str] = None, min_points: Optional[int] = None, require: Optional[str] = None, include_group: Optional[bool] = None, sort: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> ListSuccessionCandidatesResponse:
         """Succession and exit candidates – GET /succession."""
         return await self._call_op("list_succession_candidates", {"sector": sector, "municipality": municipality, "size": size, "min_points": min_points, "require": require, "include_group": include_group, "sort": sort, "limit": limit, "offset": offset})
@@ -1424,17 +1758,25 @@ class _AsyncOperations:
         """Udbudsradar: open tenders for a company – GET /companies/{cvr}/open-tenders."""
         return await self._call_op("match_open_tenders", {"cvr": cvr, "cpv": cpv, "min": min, "kind": kind, "region": region, "days": days})
 
+    async def move_pipeline_item(self, pipeline_id: str, *, item_id: Optional[str] = None, cvr: Optional[int] = None, stage_id: Optional[str] = None, stage: Optional[str] = None) -> MovePipelineItemResponse:
+        """Move a card to another stage – POST /pipelines/{pipeline_id}/move."""
+        return await self._call_op("move_pipeline_item", {"pipeline_id": pipeline_id, "item_id": item_id, "cvr": cvr, "stage_id": stage_id, "stage": stage})
+
     async def sample_hook_events(self, *, event: Optional[str] = None) -> Any:
         """Sample events in the delivered shape – GET /hooks/sample."""
         return await self._call_op("sample_hook_events", {"event": event})
 
-    async def screen_companies(self, *, sectors: Optional[str] = None, verticals: Optional[str] = None, vertical_codes: Optional[str] = None, models: Optional[str] = None, exclude_models: Optional[str] = None, classes: Optional[str] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[str] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[str] = None, grades: Optional[str] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None) -> ScreenCompaniesResponse:
+    async def screen_companies(self, *, sectors: Optional[str] = None, verticals: Optional[str] = None, vertical_codes: Optional[str] = None, models: Optional[str] = None, exclude_models: Optional[str] = None, classes: Optional[str] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[str] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[str] = None, region: Optional[str] = None, grades: Optional[str] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None, growth_3y_min: Optional[float] = None, growth_3y_max: Optional[float] = None) -> ScreenCompaniesResponse:
         """Screen companies – GET /screen."""
-        return await self._call_op("screen_companies", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max})
+        return await self._call_op("screen_companies", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "region": region, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max, "growth_3y_min": growth_3y_min, "growth_3y_max": growth_3y_max})
 
-    async def screen_companies_post(self, *, sectors: Optional[List[str]] = None, verticals: Optional[List[str]] = None, vertical_codes: Optional[List[str]] = None, models: Optional[List[str]] = None, exclude_models: Optional[List[str]] = None, classes: Optional[List[str]] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[List[str]] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[List[str]] = None, grades: Optional[List[str]] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None) -> ScreenCompaniesResponse:
+    async def screen_companies_post(self, *, sectors: Optional[List[str]] = None, verticals: Optional[List[str]] = None, vertical_codes: Optional[List[str]] = None, models: Optional[List[str]] = None, exclude_models: Optional[List[str]] = None, classes: Optional[List[str]] = None, status: Optional[str] = None, latest_year_min: Optional[int] = None, owner_kind: Optional[str] = None, owner_person_min: Optional[float] = None, management_change_months: Optional[int] = None, board_min: Optional[int] = None, board_max: Optional[int] = None, late_filing_days_min: Optional[int] = None, articles_changed_months: Optional[int] = None, lei_active: Optional[bool] = None, has_isin: Optional[bool] = None, peppol: Optional[bool] = None, unlisted: Optional[bool] = None, listed: Optional[bool] = None, listing: Optional[str] = None, funding_min_dkk: Optional[int] = None, person_id: Optional[int] = None, purpose_query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, raised_min: Optional[float] = None, raised_max: Optional[float] = None, post_money_min: Optional[float] = None, post_money_max: Optional[float] = None, step_up_min: Optional[float] = None, step_up_max: Optional[float] = None, step_up_kr_min: Optional[float] = None, step_up_kr_max: Optional[float] = None, step_up_annual_min: Optional[float] = None, step_up_annual_max: Optional[float] = None, owns_property: Optional[bool] = None, energy_dg: Optional[bool] = None, property_zones: Optional[List[str]] = None, property_area_min: Optional[int] = None, soil_contaminated: Optional[bool] = None, salary_min: Optional[int] = None, salary_max: Optional[int] = None, rounds_min: Optional[int] = None, last_round_months: Optional[int] = None, municipalities: Optional[List[str]] = None, region: Optional[str] = None, grades: Optional[List[str]] = None, gross_profit_min: Optional[float] = None, gross_profit_max: Optional[float] = None, revenue_min: Optional[float] = None, revenue_max: Optional[float] = None, ebit_min: Optional[float] = None, ebit_max: Optional[float] = None, net_profit_min: Optional[float] = None, net_profit_max: Optional[float] = None, equity_min: Optional[float] = None, equity_max: Optional[float] = None, solvency_min: Optional[float] = None, solvency_max: Optional[float] = None, growth_min: Optional[float] = None, growth_max: Optional[float] = None, employees_min: Optional[float] = None, employees_max: Optional[float] = None, cash_min: Optional[float] = None, cash_max: Optional[float] = None, total_assets_min: Optional[float] = None, total_assets_max: Optional[float] = None, revenue_growth_min: Optional[float] = None, revenue_growth_max: Optional[float] = None, equity_growth_min: Optional[float] = None, equity_growth_max: Optional[float] = None, growth_3y_min: Optional[float] = None, growth_3y_max: Optional[float] = None) -> ScreenCompaniesResponse:
         """Screen companies (JSON body) – POST /screen."""
-        return await self._call_op("screen_companies_post", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max})
+        return await self._call_op("screen_companies_post", {"sectors": sectors, "verticals": verticals, "vertical_codes": vertical_codes, "models": models, "exclude_models": exclude_models, "classes": classes, "status": status, "latest_year_min": latest_year_min, "owner_kind": owner_kind, "owner_person_min": owner_person_min, "management_change_months": management_change_months, "board_min": board_min, "board_max": board_max, "late_filing_days_min": late_filing_days_min, "articles_changed_months": articles_changed_months, "lei_active": lei_active, "has_isin": has_isin, "peppol": peppol, "unlisted": unlisted, "listed": listed, "listing": listing, "funding_min_dkk": funding_min_dkk, "person_id": person_id, "purpose_query": purpose_query, "sort": sort, "direction": direction, "limit": limit, "offset": offset, "raised_min": raised_min, "raised_max": raised_max, "post_money_min": post_money_min, "post_money_max": post_money_max, "step_up_min": step_up_min, "step_up_max": step_up_max, "step_up_kr_min": step_up_kr_min, "step_up_kr_max": step_up_kr_max, "step_up_annual_min": step_up_annual_min, "step_up_annual_max": step_up_annual_max, "owns_property": owns_property, "energy_dg": energy_dg, "property_zones": property_zones, "property_area_min": property_area_min, "soil_contaminated": soil_contaminated, "salary_min": salary_min, "salary_max": salary_max, "rounds_min": rounds_min, "last_round_months": last_round_months, "municipalities": municipalities, "region": region, "grades": grades, "gross_profit_min": gross_profit_min, "gross_profit_max": gross_profit_max, "revenue_min": revenue_min, "revenue_max": revenue_max, "ebit_min": ebit_min, "ebit_max": ebit_max, "net_profit_min": net_profit_min, "net_profit_max": net_profit_max, "equity_min": equity_min, "equity_max": equity_max, "solvency_min": solvency_min, "solvency_max": solvency_max, "growth_min": growth_min, "growth_max": growth_max, "employees_min": employees_min, "employees_max": employees_max, "cash_min": cash_min, "cash_max": cash_max, "total_assets_min": total_assets_min, "total_assets_max": total_assets_max, "revenue_growth_min": revenue_growth_min, "revenue_growth_max": revenue_growth_max, "equity_growth_min": equity_growth_min, "equity_growth_max": equity_growth_max, "growth_3y_min": growth_3y_min, "growth_3y_max": growth_3y_max})
+
+    async def screen_kyc(self, cvrs: str) -> ScreenKycResponse:
+        """KYC screening of a list of companies – GET /kyc-screen."""
+        return await self._call_op("screen_kyc", {"cvrs": cvrs})
 
     async def screen_salaries(self, *, view: Optional[str] = None, municipality: Optional[str] = None, industry: Optional[str] = None, sector: Optional[str] = None, employees_min: Optional[int] = None, salary_min: Optional[int] = None, query: Optional[str] = None, sort: Optional[str] = None, direction: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> ScreenSalariesResponse:
         """Salary per employee (Lønscreener) – GET /salaries."""
@@ -1455,6 +1797,10 @@ class _AsyncOperations:
     async def search_private_owners(self, q: str) -> SearchPrivateOwnersResponse:
         """Search private property owners by name – GET /private-owners."""
         return await self._call_op("search_private_owners", {"q": q})
+
+    async def set_pipeline_item(self, pipeline_id: str, *, item_id: Optional[str] = None, cvr: Optional[int] = None, next_step: Optional[str] = None, due_on: Optional[str] = None, value_dkk: Optional[int] = None, probability: Optional[int] = None, clear: Optional[List[str]] = None) -> SetPipelineItemResponse:
+        """Set a card's next step, due date, value or probability – POST /pipelines/{pipeline_id}/update."""
+        return await self._call_op("set_pipeline_item", {"pipeline_id": pipeline_id, "item_id": item_id, "cvr": cvr, "next_step": next_step, "due_on": due_on, "value_dkk": value_dkk, "probability": probability, "clear": clear})
 
     async def subscribe_hook(self, target_url: str, *, event: Optional[str] = None) -> Any:
         """Subscribe a URL to company events (REST hooks, e.g. Zapier) – POST /hooks."""
