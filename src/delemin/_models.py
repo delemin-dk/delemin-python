@@ -56,6 +56,7 @@ AskResponseData = TypedDict(
         "total": int,
         "rows": List[AskResponseDataRowsItem],
         "answer": str,
+        "private_data": bool,  # True when the answer rests on a private owner's name or a person's private properties (Pro and Team); absent o
     },
     total=False,
 )
@@ -601,6 +602,7 @@ GetFinancialsResponseDataDerived = TypedDict(
         "cagr_pct": GetFinancialsResponseDataDerivedCagrPct,
         "margin_pct": GetFinancialsResponseDataDerivedMarginPct,
         "return_on_equity_pct": float,
+        "return_on_average_equity_pct": float,
         "payout_ratio_pct": Any,
         "dividends": Dict[str, Any],
         "solvency_pct": GetFinancialsResponseDataDerivedSolvencyPct,
@@ -5152,6 +5154,7 @@ GetValuationResponseDataLatestRound = TypedDict(
         "priceChangePct": float,
         "monthsSincePrevious": float,
         "annualisedPct": float,
+        "olderStrike": bool,
     },
     total=False,
 )
@@ -5228,6 +5231,7 @@ GetValuationResponseDataRoundsItem = TypedDict(
         "priceChangePct": float,
         "monthsSincePrevious": float,
         "annualisedPct": float,
+        "olderStrike": bool,
     },
     total=False,
 )
@@ -6142,6 +6146,8 @@ ListValuationRoundsResponseDataRowsItem = TypedDict(
         "step_up_annual": float,
         "step_up_kr": int,
         "tags": List[str],
+        "kind": str,
+        "older_strike": bool,
     },
     total=False,
 )
@@ -6377,6 +6383,8 @@ GetBankruptciesResponseDataRowsItem = TypedDict(
         "latest_period_end": str,
         "sectors": List[str],
         "message_number": Any,
+        "ended_on": Any,
+        "lifted_on": Any,
     },
     total=False,
 )

@@ -12,7 +12,11 @@ if TYPE_CHECKING:
 API_VERSION = "1.0.0"
 
 OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask', 'path_params': [], 'query_params': [], 'body': True},
- 'compare_companies': {'method': 'GET', 'path': '/compare', 'path_params': [], 'query_params': ['cvrs'], 'body': False},
+ 'compare_companies': {'method': 'GET',
+                       'path': '/compare',
+                       'path_params': [],
+                       'query_params': ['cvrs', 'years'],
+                       'body': False},
  'create_segment': {'method': 'POST', 'path': '/segments', 'path_params': [], 'query_params': [], 'body': True},
  'cvrapi_compat': {'method': 'GET',
                    'path': '/cvrapi',
@@ -130,12 +134,12 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
  'get_companies': {'method': 'GET',
                    'path': '/companies/batch',
                    'path_params': [],
-                   'query_params': ['cvrs'],
+                   'query_params': ['cvrs', 'years'],
                    'body': False},
  'get_company': {'method': 'GET',
                  'path': '/companies/{cvr}',
                  'path_params': ['cvr'],
-                 'query_params': [],
+                 'query_params': ['years'],
                  'body': False},
  'get_company_allowances': {'method': 'GET',
                             'path': '/companies/{cvr}/allowances',
@@ -317,12 +321,16 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
                       'path_params': ['cvr'],
                       'query_params': [],
                       'body': False},
- 'get_data_dictionary': {'method': 'GET', 'path': '/dictionary', 'path_params': [], 'query_params': [], 'body': False},
+ 'get_data_dictionary': {'method': 'GET',
+                         'path': '/dictionary',
+                         'path_params': [],
+                         'query_params': ['topics'],
+                         'body': False},
  'get_data_status': {'method': 'GET', 'path': '/status', 'path_params': [], 'query_params': [], 'body': False},
  'get_financials': {'method': 'GET',
                     'path': '/companies/{cvr}/financials',
                     'path_params': ['cvr'],
-                    'query_params': [],
+                    'query_params': ['years'],
                     'body': False},
  'get_investor': {'method': 'GET',
                   'path': '/investors/{party_kind}/{party_id}',
@@ -342,7 +350,15 @@ OPERATIONS: Dict[str, Dict[str, Any]] = {'ask': {'method': 'POST', 'path': '/ask
  'get_municipalities': {'method': 'GET',
                         'path': '/municipalities',
                         'path_params': [],
-                        'query_params': ['sector', 'vertical', 'municipality'],
+                        'query_params': ['sector',
+                                         'vertical',
+                                         'municipality',
+                                         'sum_only',
+                                         'by',
+                                         'sort',
+                                         'year',
+                                         'direction',
+                                         'limit'],
                         'body': False},
  'get_my_follows': {'method': 'GET',
                     'path': '/me/follows',
@@ -805,9 +821,9 @@ class _SyncOperations:
         """Ask in Danish or English – POST /ask."""
         return self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history, "subject": subject})
 
-    def compare_companies(self, cvrs: str) -> CompareCompaniesResponse:
+    def compare_companies(self, cvrs: str, *, years: Optional[int] = None) -> CompareCompaniesResponse:
         """Compare companies – GET /compare."""
-        return self._call_op("compare_companies", {"cvrs": cvrs})
+        return self._call_op("compare_companies", {"cvrs": cvrs, "years": years})
 
     def create_segment(self, name: str, filters: Any, *, follow: Optional[bool] = None, shared: Optional[bool] = None) -> CreateSegmentResponse:
         """Create a segment from screener filters – POST /segments."""
@@ -873,13 +889,13 @@ class _SyncOperations:
         """Capital flows – GET /capital-flows."""
         return self._call_op("get_capital_flows", {"by": by, "exclude_holding": exclude_holding})
 
-    def get_companies(self, cvrs: str) -> GetCompaniesResponse:
+    def get_companies(self, cvrs: str, *, years: Optional[int] = None) -> GetCompaniesResponse:
         """Several company profiles in one call – GET /companies/batch."""
-        return self._call_op("get_companies", {"cvrs": cvrs})
+        return self._call_op("get_companies", {"cvrs": cvrs, "years": years})
 
-    def get_company(self, cvr: str) -> GetCompanyResponse:
+    def get_company(self, cvr: str, *, years: Optional[int] = None) -> GetCompanyResponse:
         """Company profile – GET /companies/{cvr}."""
-        return self._call_op("get_company", {"cvr": cvr})
+        return self._call_op("get_company", {"cvr": cvr, "years": years})
 
     def get_company_allowances(self, cvr: str) -> GetCompanyAllowancesResponse:
         """CO2 allowances – GET /companies/{cvr}/allowances."""
@@ -1025,17 +1041,17 @@ class _SyncOperations:
         """Financial strength – GET /companies/{cvr}/credit."""
         return self._call_op("get_credit_score", {"cvr": cvr})
 
-    def get_data_dictionary(self) -> GetDataDictionaryResponse:
+    def get_data_dictionary(self, *, topics: Optional[str] = None) -> GetDataDictionaryResponse:
         """Data dictionary – GET /dictionary."""
-        return self._call_op("get_data_dictionary", {})
+        return self._call_op("get_data_dictionary", {"topics": topics})
 
     def get_data_status(self) -> GetDataStatusResponse:
         """Data freshness – GET /status."""
         return self._call_op("get_data_status", {})
 
-    def get_financials(self, cvr: str) -> GetFinancialsResponse:
+    def get_financials(self, cvr: str, *, years: Optional[int] = None) -> GetFinancialsResponse:
         """Financial history – GET /companies/{cvr}/financials."""
-        return self._call_op("get_financials", {"cvr": cvr})
+        return self._call_op("get_financials", {"cvr": cvr, "years": years})
 
     def get_investor(self, party_kind: str, party_id: str) -> GetInvestorResponse:
         """One investor's deals – GET /investors/{party_kind}/{party_id}."""
@@ -1049,9 +1065,9 @@ class _SyncOperations:
         """A list's companies – GET /me/lists/{list_id}."""
         return self._call_op("get_list_members", {"list_id": list_id, "shared_by": shared_by, "limit": limit, "offset": offset})
 
-    def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None) -> GetMunicipalitiesResponse:
+    def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None, sum_only: Optional[bool] = None, by: Optional[str] = None, sort: Optional[str] = None, year: Optional[int] = None, direction: Optional[str] = None, limit: Optional[int] = None) -> GetMunicipalitiesResponse:
         """Companies by municipality – GET /municipalities."""
-        return self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality})
+        return self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality, "sum_only": sum_only, "by": by, "sort": sort, "year": year, "direction": direction, "limit": limit})
 
     def get_my_follows(self, *, days: Optional[int] = None, person_id: Optional[str] = None) -> GetMyFollowsResponse:
         """Your follows – GET /me/follows."""
@@ -1314,9 +1330,9 @@ class _AsyncOperations:
         """Ask in Danish or English – POST /ask."""
         return await self._call_op("ask", {"question": question, "limit": limit, "offset": offset, "format": format, "confirm": confirm, "mode": mode, "confirm_id": confirm_id, "continue_id": continue_id, "history": history, "subject": subject})
 
-    async def compare_companies(self, cvrs: str) -> CompareCompaniesResponse:
+    async def compare_companies(self, cvrs: str, *, years: Optional[int] = None) -> CompareCompaniesResponse:
         """Compare companies – GET /compare."""
-        return await self._call_op("compare_companies", {"cvrs": cvrs})
+        return await self._call_op("compare_companies", {"cvrs": cvrs, "years": years})
 
     async def create_segment(self, name: str, filters: Any, *, follow: Optional[bool] = None, shared: Optional[bool] = None) -> CreateSegmentResponse:
         """Create a segment from screener filters – POST /segments."""
@@ -1382,13 +1398,13 @@ class _AsyncOperations:
         """Capital flows – GET /capital-flows."""
         return await self._call_op("get_capital_flows", {"by": by, "exclude_holding": exclude_holding})
 
-    async def get_companies(self, cvrs: str) -> GetCompaniesResponse:
+    async def get_companies(self, cvrs: str, *, years: Optional[int] = None) -> GetCompaniesResponse:
         """Several company profiles in one call – GET /companies/batch."""
-        return await self._call_op("get_companies", {"cvrs": cvrs})
+        return await self._call_op("get_companies", {"cvrs": cvrs, "years": years})
 
-    async def get_company(self, cvr: str) -> GetCompanyResponse:
+    async def get_company(self, cvr: str, *, years: Optional[int] = None) -> GetCompanyResponse:
         """Company profile – GET /companies/{cvr}."""
-        return await self._call_op("get_company", {"cvr": cvr})
+        return await self._call_op("get_company", {"cvr": cvr, "years": years})
 
     async def get_company_allowances(self, cvr: str) -> GetCompanyAllowancesResponse:
         """CO2 allowances – GET /companies/{cvr}/allowances."""
@@ -1534,17 +1550,17 @@ class _AsyncOperations:
         """Financial strength – GET /companies/{cvr}/credit."""
         return await self._call_op("get_credit_score", {"cvr": cvr})
 
-    async def get_data_dictionary(self) -> GetDataDictionaryResponse:
+    async def get_data_dictionary(self, *, topics: Optional[str] = None) -> GetDataDictionaryResponse:
         """Data dictionary – GET /dictionary."""
-        return await self._call_op("get_data_dictionary", {})
+        return await self._call_op("get_data_dictionary", {"topics": topics})
 
     async def get_data_status(self) -> GetDataStatusResponse:
         """Data freshness – GET /status."""
         return await self._call_op("get_data_status", {})
 
-    async def get_financials(self, cvr: str) -> GetFinancialsResponse:
+    async def get_financials(self, cvr: str, *, years: Optional[int] = None) -> GetFinancialsResponse:
         """Financial history – GET /companies/{cvr}/financials."""
-        return await self._call_op("get_financials", {"cvr": cvr})
+        return await self._call_op("get_financials", {"cvr": cvr, "years": years})
 
     async def get_investor(self, party_kind: str, party_id: str) -> GetInvestorResponse:
         """One investor's deals – GET /investors/{party_kind}/{party_id}."""
@@ -1558,9 +1574,9 @@ class _AsyncOperations:
         """A list's companies – GET /me/lists/{list_id}."""
         return await self._call_op("get_list_members", {"list_id": list_id, "shared_by": shared_by, "limit": limit, "offset": offset})
 
-    async def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None) -> GetMunicipalitiesResponse:
+    async def get_municipalities(self, *, sector: Optional[str] = None, vertical: Optional[str] = None, municipality: Optional[str] = None, sum_only: Optional[bool] = None, by: Optional[str] = None, sort: Optional[str] = None, year: Optional[int] = None, direction: Optional[str] = None, limit: Optional[int] = None) -> GetMunicipalitiesResponse:
         """Companies by municipality – GET /municipalities."""
-        return await self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality})
+        return await self._call_op("get_municipalities", {"sector": sector, "vertical": vertical, "municipality": municipality, "sum_only": sum_only, "by": by, "sort": sort, "year": year, "direction": direction, "limit": limit})
 
     async def get_my_follows(self, *, days: Optional[int] = None, person_id: Optional[str] = None) -> GetMyFollowsResponse:
         """Your follows – GET /me/follows."""
